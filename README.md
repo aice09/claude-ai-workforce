@@ -12,15 +12,39 @@ This repository is the source of truth. `~/.claude` is where an approved version
 
 ## Install
 
+Three steps. You need Git, Python 3.9 or newer, and Claude Code.
+
+**1. Copy the workforce into your Claude Code configuration.**
+
+Linux, WSL2 or macOS:
+
 ```bash
-git clone https://github.com/aice09/lazy-carl.git
-cd lazy-carl
-./scripts/install.sh
+git clone https://github.com/aice09/lazy-carl.git ~/lazy-carl && ~/lazy-carl/scripts/install.sh
 ```
 
-Windows PowerShell: `.\scripts\install.ps1`. Both need Python 3.9 or newer.
+Windows (PowerShell):
 
-The installer backs up the managed parts of `~/.claude`, installs new files, updates files it installed before, and asks before overwriting anything you changed locally. It never touches `settings.json`, `CLAUDE.md`, credentials, MCP configuration, plugins or session data. After installing, add the text in `examples/CLAUDE.md.snippet` to your own `~/.claude/CLAUDE.md`.
+```powershell
+git clone https://github.com/aice09/lazy-carl.git $HOME\lazy-carl; & $HOME\lazy-carl\scripts\install.ps1
+```
+
+The script copies the agents, skills, commands and templates into `~/.claude` (on Windows, `.claude` in your user folder). It backs up what is there first, asks before overwriting anything you changed, and never touches `settings.json`, `CLAUDE.md`, credentials, MCP configuration, plugins or session data. Add `--dry-run` to see what it would do without changing anything.
+
+**2. Turn on the CEO role.** Paste the text of [examples/CLAUDE.md.snippet](examples/CLAUDE.md.snippet) into your own `~/.claude/CLAUDE.md` (create the file if you have none). The installer never edits that file for you.
+
+**3. Start a new Claude Code session** and type `/agents`: the agents are listed. Then try `/project-status` in any repository.
+
+Later:
+
+| To | Linux, WSL2, macOS | Windows |
+|---|---|---|
+| Get the latest version | `~/lazy-carl/scripts/update.sh` | `& $HOME\lazy-carl\scripts\update.ps1` |
+| See what differs from the repository | `~/lazy-carl/scripts/status.sh` | `& $HOME\lazy-carl\scripts\status.ps1` |
+| Undo: restore a backup | `~/lazy-carl/scripts/restore.sh <archive>` | `& $HOME\lazy-carl\scripts\restore.ps1 <archive>` |
+
+Backups are in `~/.claude/backups/`.
+
+Only want the agents, without the scripts? Copy the folders yourself: `cp -r agents/* ~/.claude/agents/`. You then manage updates by hand.
 
 ## Platforms
 
