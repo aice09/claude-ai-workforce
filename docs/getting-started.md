@@ -9,8 +9,8 @@
 ## Install
 
 ```bash
-git clone https://github.com/aice09/claude-ai-workforce.git
-cd claude-ai-workforce
+git clone https://github.com/aice09/lazy-carl.git
+cd lazy-carl
 ./scripts/install.sh --dry-run   # see what would change
 ./scripts/install.sh
 ```

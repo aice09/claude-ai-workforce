@@ -120,7 +120,8 @@ class Install(unittest.TestCase):
         rc, _ = quiet(wf.cmd_install, Args())
         self.assertEqual(rc, 0)
         n = sum(1 for _ in wf.agent_files())
-        self.assertEqual(len([f for f in os.listdir(wf.local("agents")) if f.endswith(".md")]), n)
+        self.assertEqual(len([f for f in wf.walk(wf.local("agents")) if f.endswith(".md")]), n)
+        self.assertTrue(os.path.isfile(wf.local("agents/qa/code-reviewer.md")))
         self.assertTrue(os.path.isfile(wf.local("skills/project-init/SKILL.md")))
         self.assertTrue(os.path.isfile(wf.local("workforce/operating-system.md")))
         for personal in ("settings.json", "CLAUDE.md", ".credentials.json"):
@@ -133,7 +134,7 @@ class Install(unittest.TestCase):
 
     def test_local_change_is_kept_unless_confirmed(self):
         quiet(wf.cmd_install, Args())
-        p = wf.local("agents/code-reviewer.md")
+        p = wf.local("agents/qa/code-reviewer.md")
         with open(p, "a") as fh:
             fh.write("\nmy local customization\n")
         rc, out = quiet(wf.cmd_install, Args())       # not a terminal: must keep the local file
@@ -145,6 +146,20 @@ class Install(unittest.TestCase):
         with open(p) as fh:
             self.assertNotIn("my local customization", fh.read())
 
+    def test_flat_agents_move_into_department_folders_with_their_edits(self):
+        os.makedirs(wf.local("agents"))
+        shutil.copy(os.path.join(REPO, "agents", "qa", "code-reviewer.md"), wf.local("agents/code-reviewer.md"))
+        with open(wf.local("agents/code-reviewer.md"), "a") as fh:
+            fh.write("\nmy local customization\n")
+        with open(wf.local("agents/my-own.md"), "w") as fh:
+            fh.write("---\nname: my-own\ndescription: mine\n---\n")
+        rc, out = quiet(wf.cmd_install, Args())
+        self.assertFalse(os.path.exists(wf.local("agents/code-reviewer.md")))
+        with open(wf.local("agents/qa/code-reviewer.md")) as fh:
+            self.assertIn("my local customization", fh.read())     # moved, then kept as a conflict
+        self.assertTrue(os.path.isfile(wf.local("agents/my-own.md")))
+        self.assertEqual(wf.check_local(), [])
+
     def test_backup_excludes_credentials_and_restores(self):
         quiet(wf.cmd_install, Args())
         archive = wf.do_backup(quiet=True)
@@ -153,10 +168,10 @@ class Install(unittest.TestCase):
             names = tar.getnames()
         self.assertFalse([n for n in names if "credentials" in n])
         self.assertIn("settings.json", names)
-        os.remove(wf.local("agents/code-reviewer.md"))
+        os.remove(wf.local("agents/qa/code-reviewer.md"))
         r = Args(); r.yes = True; r.archive = archive
         self.assertEqual(quiet(wf.cmd_restore, r)[0], 0)
-        self.assertTrue(os.path.isfile(wf.local("agents/code-reviewer.md")))
+        self.assertTrue(os.path.isfile(wf.local("agents/qa/code-reviewer.md")))
 
 
 if __name__ == "__main__":

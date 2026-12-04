@@ -13,7 +13,7 @@ Changes flow repository → local through `install` and `update`. A local experi
 
 | Managed by the repository | Personal: never read, written or committed |
 |---|---|
-| `agents/*.md` | `settings.json`, `settings.local.json` |
+| `agents/<department>/*.md` | `settings.json`, `settings.local.json` |
 | `skills/project-*/` | `CLAUDE.md` (a snippet is provided to paste) |
 | `commands/subagent-catalog/` | `.credentials.json`, tokens, API keys |
 | `templates/` | MCP server configuration (`.claude.json`, `.mcp.json`) |

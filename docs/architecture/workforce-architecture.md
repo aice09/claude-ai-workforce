@@ -93,7 +93,7 @@ Significant work is complete only when an agent other than the implementer has r
 | Mechanism | Use it for | In this setup |
 |---|---|---|
 | Skill | Shared knowledge or a procedure that any session or agent may need; loaded on demand | Existing skills, including `hexagonal-architecture`, `distributed-architecture-patterns`, `system-design-architect`, and the plugin skill sets. None added. |
-| Agent | Specialized reasoning or execution in a separate context with its own tool limits | `~/.claude/agents/*.md` |
+| Agent | Specialized reasoning or execution in a separate context with its own tool limits | `~/.claude/agents/<department>/*.md` |
 | Command | A repeatable workflow the owner starts by name | `~/.claude/commands/subagent-catalog/` |
 | Hook | Deterministic automation on a lifecycle event, enforced by the harness | None added. No executable hooks were imported. |
 | Rule / CLAUDE.md | Standing instructions for every session | `~/.claude/CLAUDE.md` imports the playbook. No `~/.claude/rules/` created. |
