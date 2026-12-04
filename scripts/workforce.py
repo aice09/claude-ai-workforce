@@ -310,7 +310,10 @@ def legacy_agents():
 
 def do_backup(quiet=False):
     os.makedirs(local("backups"), exist_ok=True)
-    name = local("backups/workforce-%s.tgz" % datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    stem = local("backups/workforce-%s" % datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    name, n = stem + ".tgz", 1
+    while os.path.exists(name):     # two backups in one second must not overwrite each other
+        name, n = "%s-%d.tgz" % (stem, n), n + 1
     def keep(ti):
         return None if any(x in ti.name for x in NEVER) or "/backups" in ti.name else ti
     with tarfile.open(name, "w:gz") as tar:

@@ -10,6 +10,10 @@ All notable changes to this project are recorded here. The format follows Keep a
 - Documentation site: descriptive home page title, page descriptions, Open Graph and Twitter card tags.
 - README: three-step install, when to use subagents, Agent Teams or separate sessions, and how to customize a team.
 
+### Fixed
+
+- A backup taken in the same second as an earlier one overwrote it; restoring right after a backup could fail. Backup names are now unique.
+
 ### Changed
 
 - The README and the site use the transparent image, with a credit to the illustrator; the site header shows the name only.
