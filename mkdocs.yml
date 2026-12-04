@@ -1,0 +1,58 @@
+site_name: Claude AI Workforce Operating System
+site_description: Agents, lifecycle, templates and skills for running software projects with Claude Code.
+repo_url: https://github.com/aice09/claude-ai-workforce
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+validation:
+  nav: {omitted_files: warn, not_found: warn, absolute_links: warn}
+  links: {not_found: warn, absolute_links: warn, unrecognized_links: warn}
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Workforce:
+      - Organizational structure: workforce/organizational-structure.md
+      - Executive roles: workforce/executive-roles.md
+      - Management roles: workforce/management-roles.md
+      - Engineering teams: workforce/engineering-teams.md
+      - Agent catalog: workforce/agent-catalog.md
+      - Agent matrix: workforce/agent-matrix.md
+      - Orchestration playbook: workforce/orchestration.md
+      - ServiceNow department: workforce/servicenow.md
+      - Source attribution: workforce/source-attribution.md
+  - Models:
+      - Model selection: models/model-selection.md
+  - Projects:
+      - Lifecycle and approval gates: projects/project-lifecycle.md
+      - Initialization walkthrough: projects/project-initialization.md
+      - Templates and skills: projects/project-templates.md
+  - Operations:
+      - Subagents vs Agent Teams: operations/subagents-vs-teams.md
+      - Terminal management: operations/terminal-management.md
+      - Synchronization: operations/synchronization.md
+      - Security: operations/security.md
+  - Architecture:
+      - Workforce architecture: architecture/workforce-architecture.md
+  - Maintaining:
+      - Contributing and governance: contributing.md
+      - Versioning and releases: releases.md

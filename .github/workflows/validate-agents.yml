@@ -1,0 +1,58 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Agents, skills, links, catalog, install map, forbidden content
+        run: python3 scripts/workforce.py validate
+      - name: Script syntax (Python, bash)
+        run: |
+          python3 -m py_compile scripts/*.py tests/*.py
+          for f in scripts/*.sh commands/subagent-catalog/*.sh; do bash -n "$f"; done
+      - name: Script syntax (PowerShell)
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem scripts -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors) { $errors | ForEach-Object { Write-Host "$($_.Extent.File): $($_.Message)" }; $failed = $true }
+          }
+          if ($failed) { exit 1 }
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Install into an empty directory (dry run, then real)
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude"
+          mkdir -p "$CLAUDE_CONFIG_DIR"
+          ./scripts/install.sh --dry-run
+          ./scripts/install.sh
+          ./scripts/status.sh
+
+  windows-install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with PowerShell into an empty directory
+        shell: pwsh
+        run: |
+          $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP "claude"
+          New-Item -ItemType Directory -Path $env:CLAUDE_CONFIG_DIR | Out-Null
+          ./scripts/install.ps1
+          ./scripts/status.ps1

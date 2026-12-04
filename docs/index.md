@@ -1,0 +1,17 @@
+# Claude AI Workforce Operating System
+
+One consistent way to run software projects with Claude Code.
+
+| Part | What it is | Start here |
+|---|---|---|
+| Workforce | 78 specialist agents in departments, each with a lead and an escalation path | [Organizational structure](workforce/organizational-structure.md), [Agent catalog](workforce/agent-catalog.md) |
+| Leadership | The main session as CEO; CTO, CPO, COO and CISO roles held by existing agents | [Executive roles](workforce/executive-roles.md) |
+| Lifecycle | Nine phases from intake to maintenance, with four owner approval gates | [Project lifecycle](projects/project-lifecycle.md) |
+| Templates and skills | Prompts and `project-*` skills that start, continue, review and release a project | [Templates and skills](projects/project-templates.md) |
+| Models | Which model tier for which work, and how to override it | [Model selection](models/model-selection.md) |
+| Orchestration | Main session, subagents, Agent Teams, terminals | [Subagents vs Agent Teams](operations/subagents-vs-teams.md) |
+| Synchronization | This repository is the source of truth; `~/.claude` is the install | [Synchronization](operations/synchronization.md) |
+
+The human owner keeps final authority. The workforce plans, builds, tests and documents on its own inside approved scope, and stops for the owner at the gates listed in [Project lifecycle](projects/project-lifecycle.md).
+
+New here: [Getting started](getting-started.md).

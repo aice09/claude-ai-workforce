@@ -1,0 +1,28 @@
+name: documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-docs.txt
+      - name: Build the site (warnings are errors)
+        run: mkdocs build --strict
+      - name: Build the project documentation scaffold
+        run: mkdocs build --strict -f templates/project-documentation/mkdocs.yml -d "$RUNNER_TEMP/scaffold-site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          retention-days: 14

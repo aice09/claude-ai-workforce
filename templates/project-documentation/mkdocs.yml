@@ -1,0 +1,50 @@
+site_name: "{{PROJECT_NAME}}"
+site_description: "{{ONE_LINE_DESCRIPTION}}"
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Product:
+      - Vision: product/vision.md
+      - Requirements: product/requirements.md
+      - Roadmap: product/roadmap.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - System design: architecture/system-design.md
+      - Decisions: architecture/architecture-decisions/index.md
+  - Engineering:
+      - Coding standards: engineering/coding-standards.md
+      - Testing strategy: engineering/testing-strategy.md
+      - Development guide: engineering/development-guide.md
+  - Operations:
+      - Deployment: operations/deployment.md
+      - Monitoring: operations/monitoring.md
+      - Backup and recovery: operations/backup-recovery.md
+      - Runbooks: operations/runbooks/index.md
+  - Security:
+      - Security design: security/security-design.md
+  - Project management:
+      - Milestones: project-management/milestones.md
+      - Backlog: project-management/backlog.md
+      - Risks: project-management/risks.md

@@ -1,0 +1,24 @@
+# Never commit local Claude Code state, credentials or personal settings.
+.credentials*
+*.credentials.json
+.env
+.env.*
+settings.json
+settings.local.json
+.claude.json
+.mcp.json
+mcp*.json
+CLAUDE.md
+CLAUDE.local.md
+projects/
+sessions/
+history.jsonl
+backups/
+*.tgz
+*.pem
+*.key
+# Build output
+site/
+__pycache__/
+*.pyc
+.venv/
