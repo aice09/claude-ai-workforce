@@ -18,6 +18,7 @@ Skills are the current Claude Code mechanism for reusable workflows (custom comm
 |---|---|---|
 | `/project-init <name>: <description>` | Starts the lifecycle for a new project | Only after Gate 2 |
 | `/project-continue [focus]` | Inspects an existing project, then continues it | After inspection, inside approved scope |
+| `/environment-check [full]` | Workstation and environment readiness; quick check first, `environment-engineer` when needed | Only the assessment report, and approved preparation |
 | `/project-status` | Execution report | No |
 | `/project-review [scope]` | Architecture and code review | No |
 | `/project-security [scope]` | Security assessment | No |

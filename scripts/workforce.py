@@ -462,6 +462,28 @@ def cmd_catalog(a):
     print("wrote", os.path.relpath(p, REPO)); return 0
 
 
+def snippets(text):
+    """Fenced bash and powershell blocks of a markdown text, dedented: [(lang, code)]."""
+    out = []
+    for m in re.finditer(r"^([ \t]*)```(bash|powershell)\n(.*?)^\1```", text, re.S | re.M):
+        out.append((m.group(2), re.sub("(?m)^" + m.group(1), "", m.group(3))))
+    return out
+
+
+def cmd_snippets(a):
+    """Write every documentation example to a file, for the syntax checks in CI."""
+    os.makedirs(a.dir, exist_ok=True)
+    n = 0
+    for path in walk(os.path.join(REPO, "docs")):
+        if path.endswith(".md"):
+            for lang, code in snippets(read(path)):
+                n += 1
+                name = "%s-%02d.%s" % (os.path.relpath(path, REPO).replace(os.sep, "_")[:-3], n, "sh" if lang == "bash" else "ps1")
+                with open(os.path.join(a.dir, name), "w", encoding="utf-8", newline="\n") as f:
+                    f.write(code)
+    print("%d examples written to %s" % (n, a.dir)); return 0 if n else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -472,6 +494,7 @@ def main():
         p = sub.add_parser(name); p.add_argument("--yes", action="store_true", help="overwrite locally changed files without asking")
         p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=fn)
     r = sub.add_parser("restore"); r.add_argument("archive"); r.add_argument("--yes", action="store_true"); r.set_defaults(fn=cmd_restore)
+    s = sub.add_parser("snippets"); s.add_argument("dir"); s.set_defaults(fn=cmd_snippets)
     a = ap.parse_args()
     sys.exit(a.fn(a))
 

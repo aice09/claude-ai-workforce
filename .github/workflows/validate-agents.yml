@@ -22,11 +22,15 @@ jobs:
         run: |
           python3 -m py_compile scripts/*.py tests/*.py
           for f in scripts/*.sh commands/subagent-catalog/*.sh; do bash -n "$f"; done
-      - name: Script syntax (PowerShell)
+      - name: Documentation examples (bash)
+        run: |
+          python3 scripts/workforce.py snippets "$RUNNER_TEMP/snippets"
+          for f in "$RUNNER_TEMP"/snippets/*.sh; do bash -n "$f"; done
+      - name: Script and documentation example syntax (PowerShell)
         shell: pwsh
         run: |
           $failed = $false
-          Get-ChildItem scripts -Filter *.ps1 | ForEach-Object {
+          @(Get-ChildItem scripts -Filter *.ps1) + @(Get-ChildItem (Join-Path $env:RUNNER_TEMP snippets) -Filter *.ps1) | ForEach-Object {
             $errors = $null
             [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
             if ($errors) { $errors | ForEach-Object { Write-Host "$($_.Extent.File): $($_.Message)" }; $failed = $true }

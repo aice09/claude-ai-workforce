@@ -1,6 +1,6 @@
 # AI Workforce Operating System
 
-How every project is run: who decides what, which phases a project goes through, and where the owner's approval is required. The 78 agents are defined in `~/.claude/agents/`; who handles which task is in `~/.claude/workforce-docs/AGENT_MATRIX.md`; delegation mechanics are in `orchestration.md`; model choice is in `model-selection.md`.
+How every project is run: who decides what, which phases a project goes through, and where the owner's approval is required. The 79 agents are defined in `~/.claude/agents/`; who handles which task is in `~/.claude/workforce-docs/AGENT_MATRIX.md`; delegation mechanics are in `orchestration.md`; model choice is in `model-selection.md`.
 
 ## 1. Organization
 
@@ -20,6 +20,7 @@ flowchart TB
     CTO --> ARCH[Architecture and Software Engineering<br/>lead: system-architect]
     CTO --> ENG[Backend and Frontend Engineering<br/>lead: software-architect]
     CTO --> PLAT[Platform Engineering<br/>lead: platform-engineer]
+    CTO --> ENV[Environment Engineering and<br/>Developer Workstation Operations<br/>lead: environment-engineer]
     CTO --> K8S[Kubernetes and Infrastructure<br/>lead: kubernetes-engineer]
     CTO --> SRE[SRE and DevOps<br/>lead: sre-engineer]
     CTO --> DATA[Database and Storage<br/>lead: database-architect]

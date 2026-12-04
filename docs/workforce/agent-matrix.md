@@ -36,6 +36,7 @@ Legend: **E** existing (unchanged), **M** existing, section appended 2026-12-05,
 | Storage Engineer (Ceph) | `storage-engineer` | M |
 | Network Engineer (CNI, InfiniBand/RDMA) | `network-engineer` | M |
 | Linux Systems Engineer | `linux-systems-engineer` | C |
+| Environment and Developer Workstation Engineer | `environment-engineer` | C |
 | Incident response | `incident-commander` | E |
 | Migrations | `migration-specialist` | E |
 | Cost | `finops-analyst` | E |
@@ -133,6 +134,7 @@ All created 2026-12-05 (**C**). Full responsibility matrix, overlaps and standar
 | Raft, replication, consistency | `distributed-systems-engineer` | `rust-engineer` to implement | `chaos-engineer` for fault tests |
 | Slow query, migration script | `database-engineer` | — | `database-architect` |
 | Terraform, Ansible | `infrastructure-as-code-engineer` | — | `infrastructure-security-reviewer` |
+| Workstation readiness, missing dependency, toolchain version, disk full, WSL2 disk problem | `environment-engineer` | language engineer or `platform-engineer` if the cause is theirs | owner approves installs and cleanup |
 | Node will not boot, kernel or systemd issue | `linux-systems-engineer` | — | — |
 | GPU node bring-up, RDMA | `hpc-gpu-infrastructure-engineer` | `network-engineer`, `linux-systems-engineer` | — |
 | Ceph health, capacity, recovery | `storage-engineer` | — | owner authorizes any pool change |

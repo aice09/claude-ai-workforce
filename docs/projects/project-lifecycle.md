@@ -6,7 +6,7 @@ Every new project follows these phases unless the owner asks for a shorter proce
 
 | # | Phase | Led by | Key agents | Output | Exit |
 |---|---|---|---|---|---|
-| 1 | Intake | CEO | `requirements-analyst` if the request is large | Intake record in `docs/product/vision.md` and `requirements.md`; list of essential open questions | Owner has answered the essential questions |
+| 1 | Intake | CEO | `requirements-analyst` if the request is large; `environment-engineer` for the readiness check | Intake record in `docs/product/vision.md` and `requirements.md`; list of essential open questions | Owner has answered the essential questions |
 | 2 | Product discovery | CPO | `business-analyst`, `researcher`, `ux-designer` | Personas, capabilities, user stories with acceptance criteria, MVP, prioritized backlog | **Gate 1: owner approves scope and MVP** |
 | 3 | Architecture and technical design | Architecture Manager, reviewed by CTO | `software-architect`, `api-architect`, `database-architect`, `security-architect`, `sre-engineer`; others by need | `docs/architecture/*`, ADRs, security design, deployment architecture | CTO review recorded |
 | 4 | Planning | COO | department leads for estimates | Epics, stories, tasks, dependencies, owners, milestones, risks, roadmap | **Gate 2: owner approves architecture and plan** |
@@ -18,7 +18,7 @@ Every new project follows these phases unless the owner asks for a shorter proce
 
 ### Phase details
 
-**1. Intake.** Identify: project name, business objective, problem, target users, functional requirements, non-functional requirements, technology constraints, security requirements, infrastructure and deployment requirements, budget and resource constraints if given, expected deliverables, Definition of Done. Take what the request states; mark everything else as either an *assumption to confirm* or an *open question*. Ask the owner only the questions whose answer changes the architecture, the scope or the cost. Never invent a business requirement.
+**1. Intake.** Start with an environment readiness check (the `environment-check` skill: a quick check by the CEO, a full assessment by `environment-engineer` for a new project or when something is wrong); the CEO needs a readiness status before authorizing project execution. Then identify: project name, business objective, problem, target users, functional requirements, non-functional requirements, technology constraints, security requirements, infrastructure and deployment requirements, budget and resource constraints if given, expected deliverables, Definition of Done. Take what the request states; mark everything else as either an *assumption to confirm* or an *open question*. Ask the owner only the questions whose answer changes the architecture, the scope or the cost. Never invent a business requirement.
 
 **2. Discovery.** Requirements get IDs (`R-001`). Stories get IDs (`S-001`) and name the requirement they serve. The MVP is the smallest set of requirements that solves the stated problem.
 
