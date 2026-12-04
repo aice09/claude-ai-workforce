@@ -1,4 +1,5 @@
-<p align="center"><img src="docs/assets/lazy-carl.png" alt="A person lying on their back with a cat, doing nothing" width="320"></p>
+<p align="center"><img src="docs/assets/lazy-carl-logo.png" alt="A person lying on their back with a cat, doing nothing" width="320"></p>
+<p align="center"><sub>Illustration by NikoHayesss on TikTok (<a href="https://ph.pinterest.com/pin/890657263820899902/">source</a>).</sub></p>
 
 # lazy-carl
 

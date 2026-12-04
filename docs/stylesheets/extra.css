@@ -1,0 +1,2 @@
+/* No logo in the header: the site name is enough. */
+.md-header__button.md-logo { display: none; }
