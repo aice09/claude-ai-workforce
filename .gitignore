@@ -10,10 +10,10 @@ settings.local.json
 mcp*.json
 CLAUDE.md
 CLAUDE.local.md
-projects/
-sessions/
+/projects/
+/sessions/
 history.jsonl
-backups/
+/backups/
 *.tgz
 *.pem
 *.key
