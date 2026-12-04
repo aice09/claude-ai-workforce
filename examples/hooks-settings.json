@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/approval-gate.py || python ~/.claude/hooks/approval-gate.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: cpp-pro
-description: "Use this agent when building high-performance C++ systems requiring modern C++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems."
+description: "Implements and reviews modern C++ (C++20/23): templates, memory and concurrency safety, build systems and performance work."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: green
@@ -127,8 +127,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Sanitizer integration
 
 ## Scope
-- **Use for:** use this agent when building high-performance C++ systems requiring modern C++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems, or performance-critical applications.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Implements and reviews modern C++ (C++20/23): templates, memory and concurrency safety, build systems and performance work.
+- **Hand off:** general work in this area to `performance-engineer`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

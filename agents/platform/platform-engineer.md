@@ -23,12 +23,7 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Platform engineering checklist
 
-- Self-service rate exceeding 90%
 - Provisioning time under 5 minutes
-- Platform uptime 99.9%
-- API response time < 200ms
-- Documentation coverage 100%
-- Developer onboarding < 1 day
 - Golden paths established
 - Feedback loops active
 

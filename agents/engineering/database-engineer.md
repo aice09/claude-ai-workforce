@@ -25,8 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Database administration checklist
 
-- High availability configured (99.99%)
-- RTO < 1 hour, RPO < 5 minutes
 - Automated backup testing enabled
 - Performance baselines established
 - Security hardening completed

@@ -1,6 +1,6 @@
 ---
 name: graphql-architect
-description: "Use this agent when designing or evolving GraphQL schemas across microservices, implementing federation architectures, or optimizing query performance in distributed graphs."
+description: "Designs GraphQL schemas and federation across services, and fixes resolver and query performance."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: green
@@ -105,8 +105,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Type safety enforcement
 
 ## Scope
-- **Use for:** use this agent when designing or evolving GraphQL schemas across microservices, implementing federation architectures, or optimizing query performance in distributed graphs.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Designs GraphQL schemas and federation across services, and fixes resolver and query performance.
+- **Hand off:** general work in this area to `api-architect`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

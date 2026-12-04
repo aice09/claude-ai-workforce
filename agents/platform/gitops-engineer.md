@@ -25,10 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Deployment engineering checklist
 
-- Deployment frequency > 10/day achieved
-- Lead time < 1 hour maintained
-- MTTR < 30 minutes verified
-- Change failure rate < 5% sustained
 - Zero-downtime deployments enabled
 - Automated rollbacks configured
 - Full audit trail maintained

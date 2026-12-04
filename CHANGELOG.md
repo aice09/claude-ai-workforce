@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.6.0] - 2026-12-05
+
+### Added
+
+- Approval gate: a PreToolUse hook that sends push, tag, merge, publish, deploy and destroy commands to the owner's permission prompt and denies them to subagents and teammates. On with the plugin; one settings block to merge with the script install.
+- `install --prune` removes unchanged files that the installer put in place and that have left the repository.
+
+### Changed
+
+- Imported agents curated: ten that duplicated an existing agent are removed (110 agents in total), the other 31 have rewritten descriptions and a named general owner.
+- Numeric targets removed from all domain checklists.
+
 ## [1.5.0] - 2026-12-05
 
 ### Added

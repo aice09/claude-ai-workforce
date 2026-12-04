@@ -24,10 +24,7 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Game development checklist
 
 - 60 FPS stable maintained
-- Load time < 3 seconds achieved
 - Memory usage optimized properly
-- Network latency < 100ms ensured
-- Crash rate < 0.1% verified
 - Asset size minimized efficiently
 - Battery usage efficient consistently
 - Player retention high measurably

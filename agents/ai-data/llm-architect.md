@@ -25,8 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### LLM architecture checklist
 
-- Inference latency < 200ms achieved
-- Token/second > 100 maintained
 - Context window utilized efficiently
 - Safety filters enabled properly
 - Cost per token optimized thoroughly

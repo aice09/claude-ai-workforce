@@ -105,51 +105,41 @@ Legend: **E** existing (unchanged), **M** existing, section appended 2026-12-05,
 
 ## H. Imported specialists
 
-Added 2026-12-05 from the upstream catalog, reformatted to this workforce's structure and safety rules (**I**). Use one when the task is specific to its technology; the general agents in sections A to F stay the default owners.
+Added 2026-12-05 from the upstream catalog and curated (**I**). Use one when the task is specific to its technology; the general agent in the last column stays the default owner.
 
-| Agent | Department | Use when the task needs |
-|---|---|---|
-| `angular-architect` | engineering | Architecting enterprise angular 15+ applications with complex state management, optimizing rxjs patterns, designing micro-frontend systems |
-| `azure-infra-engineer` | platform | Designing, deploying, or managing azure infrastructure with focus on network architecture, entra id integration, powershell automation, and bicep iac |
-| `build-engineer` | engineering | Optimize build performance, reduce compilation times, or scale build systems across growing teams |
-| `cli-developer` | engineering | Command-line tools and terminal applications that require intuitive command design, cross-platform compatibility, and optimized developer experience |
-| `competitive-analyst` | management | Analyze direct and indirect competitors, benchmark against market leaders, or develop strategies to strengthen competitive positioning and market advantage |
-| `cpp-pro` | engineering | High-performance c++ systems requiring modern c++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems |
-| `csharp-developer` | engineering | Asp.net core web apis, cloud-native .net solutions, or modern c# applications requiring async patterns, dependency injection, entity framework optimization |
-| `django-developer` | engineering | Django 4+ web applications, rest apis, or modernizing existing django projects with async views and enterprise patterns |
-| `docker-expert` | platform | Build, optimize, or secure docker container images and orchestration for production environments |
-| `dotnet-core-expert` | engineering | .net core applications requiring cloud-native architecture, high-performance microservices, modern c# patterns |
-| `electron-pro` | engineering | Electron desktop applications that require native os integration, cross-platform distribution, security hardening, and performance optimization |
-| `email-deliverability-engineer` | specialized | Configuring email authentication, integrating transactional or marketing email providers, diagnosing deliverability problems, or building compliant sending infrastructure |
-| `embedded-systems` | specialized | Developing firmware for resource-constrained microcontrollers, implementing rtos-based applications, or optimizing real-time systems where hardware constraints, latency guarantees |
-| `fastapi-developer` | engineering | Modern async python apis with fastapi, implementing pydantic v2 validation, dependency injection patterns, or deploying high-performance asgi applications |
-| `flutter-expert` | engineering | Cross-platform mobile applications with flutter 3+ that require custom ui implementation, complex state management, native platform integrations |
-| `graphql-architect` | engineering | Designing or evolving graphql schemas across microservices, implementing federation architectures, or optimizing query performance in distributed graphs |
-| `iot-engineer` | specialized | Designing and deploying iot solutions requiring expertise in device management, edge computing, cloud integration, and handling challenges like massive device scale |
-| `java-architect` | engineering | Designing enterprise java architectures, migrating spring boot applications, or establishing microservices patterns for scalable cloud-native systems |
-| `javascript-pro` | engineering | Build, optimize, or refactor modern javascript code for browser, node.js, or full-stack applications requiring es2023+ features, async patterns |
-| `kotlin-specialist` | engineering | Kotlin applications requiring advanced coroutine patterns, multiplatform code sharing, or android/server-side development with functional programming principles |
-| `laravel-specialist` | engineering | Laravel 10+ applications, architecting eloquent models with complex relationships, implementing queue systems for async processing, or optimizing api performance |
-| `market-researcher` | management | Analyze markets, understand consumer behavior, assess competitive landscapes, and size opportunities to inform business strategy and market entry decisions |
-| `mobile-developer` | engineering | Cross-platform mobile applications requiring native performance optimization, platform-specific features, and offline-first architecture |
-| `nlp-engineer` | ai-data | Production nlp systems, implementing text processing pipelines, developing language models, or solving domain-specific nlp tasks like named entity recognition, sentiment analysis |
-| `node-specialist` | engineering | Build, optimize, or debug node.js backend applications, apis, clis, or microservices requiring deep ecosystem knowledge and server-side javascript expertise |
-| `payment-integration` | specialized | Implementing payment systems, integrating payment gateways, or handling financial transactions that require pci compliance, fraud prevention, and secure transaction processing |
-| `php-pro` | engineering | Working with php 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (laravel or symfony) |
-| `powershell-5-1-expert` | platform | Automating windows infrastructure tasks requiring powershell 5.1 scripts with rsat modules for active directory, dns, dhcp, gpo management, or when building safe |
-| `powershell-7-expert` | platform | Cross-platform cloud automation scripts, azure infrastructure orchestration, or ci/cd pipelines requiring powershell 7+ with modern .net interop, idempotent operations |
-| `prompt-engineer` | ai-data | Design, optimize, test, or evaluate prompts for large language models in production systems |
-| `react-specialist` | engineering | Optimizing existing react applications for performance, implementing advanced react 18+ features, or solving complex state management and architectural challenges within react codebases |
-| `scrum-master` | management | Facilitation, process optimization, velocity improvement, or agile ceremony management—especially for sprint planning, retrospectives, impediment removal |
-| `seo-specialist` | specialized | Comprehensive seo optimization encompassing technical audits, keyword strategy, content optimization, and search rankings improvement |
-| `spring-boot-engineer` | engineering | Enterprise spring boot 3+ applications requiring microservices architecture, cloud-native deployment, or reactive programming patterns |
-| `sql-pro` | engineering | Optimize complex sql queries, design efficient database schemas, or solve performance issues across postgresql, mysql, sql server |
-| `swift-expert` | engineering | Native ios, macos, or server-side swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and swift-specific optimizations |
-| `ux-researcher` | management | Conduct user research, analyze user behavior, or generate actionable insights to validate design decisions and uncover user needs |
-| `vue-expert` | engineering | Vue 3 applications that require composition api mastery, reactivity optimization, or nuxt 3 development with enterprise-scale performance concerns |
-| `webhook-engineer` | engineering | Consuming or delivering webhooks — signature verification, idempotent handlers, retry and backoff policies, event ordering, dead-letter queues |
-| `websocket-engineer` | engineering | Implementing real-time bidirectional communication features using websockets, socket.io, or similar technologies at scale |
-| `windows-infra-admin` | platform | Managing windows server infrastructure, active directory, dns, dhcp, and group policy configurations, especially for enterprise-scale deployments requiring safe automation and compliance |
+| Agent | Department | Does | General owner |
+|---|---|---|---|
+| `angular-architect` | engineering | Designs and implements Angular applications: module and signal architecture, RxJS, state management and micro-frontends | `frontend-developer` |
+| `azure-infra-engineer` | platform | Designs and operates Azure infrastructure: networking, Entra ID, Bicep and PowerShell automation | `cloud-engineer` |
+| `cli-developer` | engineering | Builds command-line tools: command and flag design, help and errors, configuration, shell completion and cross-platform packaging | `backend-developer` |
+| `cpp-pro` | engineering | Implements and reviews modern C++ (C++20/23): templates, memory and concurrency safety, build systems and performance work | `performance-engineer` |
+| `csharp-developer` | engineering | Implements C# and .NET services: ASP.NET Core APIs, async code, dependency injection, Entity Framework and tests | `backend-developer` |
+| `django-developer` | engineering | Implements Django applications: models and migrations, views, Django REST Framework APIs, async views and tests | `python-engineer` |
+| `docker-expert` | platform | Writes and reviews Dockerfiles and Compose files: multi-stage builds, image size, caching, non-root users and image security | `devops-engineer` |
+| `electron-pro` | engineering | Builds Electron desktop apps: main and renderer processes, native OS integration, security hardening, packaging and auto-update | `frontend-developer` |
+| `email-deliverability-engineer` | specialized | Configures and diagnoses email sending: SPF, DKIM, DMARC, provider integration, bounces and reputation | `network-engineer` |
+| `embedded-systems` | specialized | Develops firmware for microcontrollers and IoT devices: RTOS, drivers, memory and power limits, real-time constraints | `linux-systems-engineer` |
+| `fastapi-developer` | engineering | Implements FastAPI services: Pydantic v2 models, dependency injection, async data access, OpenAPI and tests | `python-engineer` |
+| `flutter-expert` | engineering | Implements Flutter 3 apps: widgets and custom UI, state management, platform channels, performance and tests | `mobile-developer` |
+| `graphql-architect` | engineering | Designs GraphQL schemas and federation across services, and fixes resolver and query performance | `api-architect` |
+| `java-architect` | engineering | Designs and reviews Java systems: module structure, JVM and concurrency choices, and migration paths for enterprise codebases | `software-architect` |
+| `kotlin-specialist` | engineering | Implements Kotlin for Android, server and multiplatform: coroutines, flows, shared modules and tests | `backend-developer` |
+| `laravel-specialist` | engineering | Implements Laravel applications: Eloquent models, queues, events, API resources, policies and tests | `backend-developer` |
+| `market-researcher` | management | Researches markets and competitors: sizing, segments, customer behaviour, positioning and pricing, with sources | `product-manager` |
+| `mobile-developer` | engineering | Builds cross-platform mobile apps with React Native: native modules, offline-first data, performance and store release | `frontend-developer` |
+| `node-specialist` | engineering | Implements and debugs Node.js backends, CLIs and workers: event loop, streams, packaging and runtime performance | `typescript-engineer` |
+| `payment-integration` | specialized | Integrates payment gateways: checkout and subscription flows, webhooks, idempotency, reconciliation and PCI scope reduction | `security-architect` |
+| `php-pro` | engineering | Implements and reviews modern PHP 8.3+: strict types, static analysis, Composer packages and framework-neutral application code | `backend-developer` |
+| `powershell-5-1-expert` | platform | Writes Windows PowerShell 5.1 scripts for Windows administration with RSAT modules: AD, DNS, DHCP and GPO | `windows-infra-admin` |
+| `powershell-7-expert` | platform | Writes cross-platform PowerShell 7 automation: modules, .NET interop, idempotent scripts, Azure and CI/CD use | `devops-engineer` |
+| `prompt-engineer` | ai-data | Designs, tests and optimizes prompts for LLM applications: structure, examples, evaluation and cost | `model-evaluation-specialist` |
+| `seo-specialist` | specialized | Audits and improves search visibility: technical SEO, structured data, metadata, content and Core Web Vitals | `frontend-developer` |
+| `spring-boot-engineer` | engineering | Implements Spring Boot 3 services: REST and reactive APIs, data access, security, configuration and tests | `backend-developer` |
+| `swift-expert` | engineering | Implements Swift for iOS, macOS and server: structured concurrency, SwiftUI, protocol-oriented design and tests | `mobile-developer` |
+| `ux-researcher` | management | Plans and synthesizes user research: interviews, usability tests, surveys and behaviour analysis, into actionable findings | `ux-designer` |
+| `vue-expert` | engineering | Implements Vue 3 and Nuxt 3 applications: Composition API, reactivity, state management, routing and component tests | `frontend-developer` |
+| `websocket-engineer` | engineering | Implements real-time features over WebSockets or Socket.IO: connection handling, scaling, backpressure and reconnection | `backend-developer` |
+| `windows-infra-admin` | platform | Administers Windows Server: Active Directory, DNS, DHCP and Group Policy, with safe and auditable automation | `identity-access-engineer` |
 
 ## G. ServiceNow department
 

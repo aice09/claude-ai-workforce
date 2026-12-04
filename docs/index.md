@@ -1,5 +1,5 @@
 ---
-description: lazy-carl: a Claude Code agent workforce with 120 specialist subagents, a CEO orchestrator, a nine-phase project lifecycle, skills and templates.
+description: lazy-carl: a Claude Code agent workforce with 110 specialist subagents, a CEO orchestrator, a nine-phase project lifecycle, skills and templates.
 ---
 
 # lazy-carl
@@ -14,7 +14,7 @@ One consistent way to run software projects with Claude Code.
 
 | Part | What it is | Start here |
 |---|---|---|
-| Workforce | 120 specialist agents in departments, each with a lead and an escalation path | [Organizational structure](workforce/organizational-structure.md), [Agent catalog](workforce/agent-catalog.md) |
+| Workforce | 110 specialist agents in departments, each with a lead and an escalation path | [Organizational structure](workforce/organizational-structure.md), [Agent catalog](workforce/agent-catalog.md) |
 | Leadership | The main session as CEO; CTO, CPO, COO and CISO roles held by existing agents | [Executive roles](workforce/executive-roles.md) |
 | Lifecycle | Nine phases from intake to maintenance, with four owner approval gates | [Project lifecycle](projects/project-lifecycle.md) |
 | Templates and skills | Prompts and `project-*` skills that start, continue, review and release a project | [Templates and skills](projects/project-templates.md) |

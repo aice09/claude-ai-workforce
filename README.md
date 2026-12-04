@@ -7,7 +7,7 @@
 
 Documentation: https://aice09.github.io/lazy-carl/
 
-A version-controlled Claude Code configuration: 120 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, nine `project-*` skills and an `environment-check` startup skill.
+A version-controlled Claude Code configuration: 110 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, nine `project-*` skills and an `environment-check` startup skill.
 
 This repository is the source of truth. `~/.claude` is where an approved version is installed.
 
@@ -54,7 +54,7 @@ claude plugin install lazy-carl@lazy-carl
 
 Inside a session the same is `/plugin marketplace add aice09/lazy-carl`, then `/plugin install lazy-carl@lazy-carl`. Remove it with `claude plugin uninstall lazy-carl@lazy-carl`.
 
-The plugin gives you the agents, the skills and the catalog commands, and nothing is copied into `~/.claude`. Two differences from the script install: names carry the plugin prefix (`/lazy-carl:project-init`, agent `lazy-carl:backend-developer`), and the templates and reference documents are not included. Use one method, not both, or every agent appears twice.
+The plugin gives you the agents, the skills, the catalog commands and the approval gate (switched on), and nothing is copied into `~/.claude`. Two differences from the script install: names carry the plugin prefix (`/lazy-carl:project-init`, agent `lazy-carl:backend-developer`), and the templates and reference documents are not included. Use one method, not both, or every agent appears twice.
 
 Only want the agents, without the scripts? Copy the folders yourself: `cp -r agents/* ~/.claude/agents/`. You then manage updates by hand.
 
@@ -97,6 +97,10 @@ scalable LDAPv3 directory server written in Rust.
 More prompts, with the model to choose for each and what the workers run on: [prompt playbook](docs/projects/prompt-playbook.md).
 
 In an existing repository: `/project-status`, `/project-continue`, `/project-review`, `/project-security`, `/project-architecture`, `/project-deploy`, `/project-document`, `/project-release`.
+
+## Approval gate
+
+Pushing, tagging, merging, publishing, deploying and destroying are stopped by a hook, not only by instructions: the main session must get your approval at the permission prompt, and subagents and teammates are denied. The plugin switches it on; with the script install you merge [examples/hooks-settings.json](examples/hooks-settings.json) into your `settings.json`. See [approval gate](docs/operations/approval-gate.md).
 
 ## Subagents, Agent Teams or separate sessions
 

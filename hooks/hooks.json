@@ -1,0 +1,17 @@
+{
+  "description": "lazy-carl approval gate: pushing, tagging, merging, publishing, deploying and destroying need the owner's approval.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/approval-gate.py\" || python \"${CLAUDE_PLUGIN_ROOT}/hooks/approval-gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

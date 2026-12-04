@@ -25,9 +25,7 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Cloud architecture checklist
 
-- 99.99% availability design achieved
 - Multi-region resilience implemented
-- Cost optimization > 30% realized
 - Security by design enforced
 - Compliance requirements met
 - Infrastructure as Code adopted

@@ -23,8 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Incident response checklist
 
-- Response time < 5 minutes achieved
-- Classification accuracy > 95% maintained
 - Documentation complete throughout
 - Evidence chain preserved properly
 - Communication SLA met consistently

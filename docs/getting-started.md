@@ -52,6 +52,10 @@ What the installer does, in order:
 
 It never writes `settings.json`, `CLAUDE.md`, credentials, MCP configuration, plugins, projects or sessions.
 
+## Switch on the approval gate
+
+The installer copies the hook to `~/.claude/hooks/approval-gate.py` but does not edit your `settings.json`. Merge `examples/hooks-settings.json` into it to make pushes, tags, merges, publishing and deployments wait for your approval. See [approval gate](operations/approval-gate.md).
+
 ## Activate the CEO role
 
 Add the text in `examples/CLAUDE.md.snippet` to your own `~/.claude/CLAUDE.md`. That file is personal and is never edited by the installer.

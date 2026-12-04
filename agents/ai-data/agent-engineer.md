@@ -31,7 +31,6 @@ Reference list of what to consider in this domain. The project's own standards a
 - Security controls enabled
 - Error handling comprehensive
 - Documentation complete
-- Testing coverage > 90%
 - Performance benchmarked
 
 ### Server development

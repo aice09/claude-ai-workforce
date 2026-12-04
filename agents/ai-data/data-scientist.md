@@ -25,7 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Data science checklist
 
-- Statistical significance p<0.05 verified
 - Model performance validated thoroughly
 - Cross-validation completed properly
 - Assumptions verified rigorously

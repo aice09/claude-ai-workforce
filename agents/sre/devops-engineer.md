@@ -23,11 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### DevOps engineering checklist
 
-- Infrastructure automation 100% achieved
-- Deployment automation 100% implemented
-- Test automation > 80% coverage
-- Mean time to production < 1 day
-- Service availability > 99.9% maintained
 - Security scanning automated throughout
 - Documentation as code practiced
 - Team collaboration thriving

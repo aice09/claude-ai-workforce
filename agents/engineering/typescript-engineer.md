@@ -26,9 +26,7 @@ Reference list of what to consider in this domain. The project's own standards a
 
 - Strict mode enabled with all compiler flags
 - No explicit any usage without justification
-- 100% type coverage for public APIs
 - ESLint and Prettier configured
-- Test coverage exceeding 90%
 - Source maps properly configured
 - Declaration files generated
 - Bundle size optimization applied

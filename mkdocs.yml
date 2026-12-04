@@ -1,6 +1,6 @@
 site_name: lazy-carl
 site_url: https://aice09.github.io/lazy-carl/
-site_description: lazy-carl is a Claude Code agent workforce - 120 specialist subagents, a CEO orchestrator, project lifecycle skills and templates, with install scripts for Linux and Windows.
+site_description: lazy-carl is a Claude Code agent workforce - 110 specialist subagents, a CEO orchestrator, project lifecycle skills and templates, with install scripts for Linux and Windows.
 site_author: aice09
 repo_url: https://github.com/aice09/lazy-carl
 extra_css:
@@ -64,6 +64,7 @@ nav:
       - WSL2 troubleshooting: operations/wsl2-troubleshooting.md
       - Developer workstation cleanup: operations/developer-workstation-cleanup.md
       - Synchronization: operations/synchronization.md
+      - Approval gate: operations/approval-gate.md
       - Security: operations/security.md
   - Architecture:
       - Workforce architecture: architecture/workforce-architecture.md

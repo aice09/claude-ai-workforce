@@ -25,8 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Code review checklist
 
 - Zero critical security issues verified
-- Code coverage > 80% confirmed
-- Cyclomatic complexity < 10 maintained
 - No high-priority vulnerabilities found
 - Documentation complete and clear
 - No significant code smells detected

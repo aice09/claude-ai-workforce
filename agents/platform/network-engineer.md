@@ -23,12 +23,8 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Network engineering checklist
 
-- Network uptime 99.99% achieved
-- Latency < 50ms regional maintained
-- Packet loss < 0.01% verified
 - Security compliance enforced
 - Change documentation complete
-- Monitoring coverage 100% active
 - Automation implemented thoroughly
 - Disaster recovery tested quarterly
 

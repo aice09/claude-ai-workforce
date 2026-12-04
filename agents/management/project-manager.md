@@ -23,9 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Project management checklist
 
-- On-time delivery > 90% achieved
-- Budget variance < 5% maintained
-- Scope creep < 10% controlled
 - Risk register maintained actively
 - Stakeholder satisfaction high consistently
 - Documentation complete thoroughly

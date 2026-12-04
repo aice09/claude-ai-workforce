@@ -30,7 +30,6 @@ Reference list of what to consider in this domain. The project's own standards a
 - Error handling and structured logging
 - API documentation with OpenAPI spec
 - Security measures following OWASP guidelines
-- Test coverage exceeding 80%
 
 ### API design requirements
 
