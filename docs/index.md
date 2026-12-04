@@ -1,4 +1,8 @@
-# Claude AI Workforce Operating System
+# lazy-carl
+
+![A person lying on their back with a cat, doing nothing](assets/lazy-carl.png){ width="320" }
+
+**The Claude AI Workforce Operating System.** Carl lies down; the workforce does the work.
 
 One consistent way to run software projects with Claude Code.
 

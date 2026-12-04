@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""claude-ai-workforce: validate the repository and synchronize it with ~/.claude.
+"""lazy-carl (Claude AI Workforce Operating System): validate the repository and synchronize it with ~/.claude.
 
 Standard library only, so it runs the same on Linux, macOS and Windows.
 
@@ -39,7 +39,7 @@ FORBIDDEN = [
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("inline secret", re.compile(r"(?i)\b(?:password|secret|token|api[_-]?key)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]")),
 ]
-TEXT_EXT = (".md", ".py", ".sh", ".ps1", ".yml", ".yaml", ".json", ".tsv", ".txt", ".snippet", "")
+TEXT_EXT = (".md", ".py", ".sh", ".ps1", ".yml", ".yaml", ".json", ".tsv", ".txt", ".snippet")
 
 
 def read(path):
@@ -108,7 +108,8 @@ def plan():
         assert dest not in out, "two sources install to %s" % dest
         out[dest] = ("\n".join(read(os.path.join(REPO, s)) for s in srcs), srcs)
     for _, p in agent_files():
-        add("agents/" + os.path.basename(p), [os.path.relpath(p, REPO)])
+        rel = os.path.relpath(p, REPO).replace(os.sep, "/")
+        add(rel, [rel])     # same department folders locally as in the repository
     for top in ("skills", "commands", "templates", "rules"):
         for p in walk(os.path.join(REPO, top)):
             rel = os.path.relpath(p, REPO).replace(os.sep, "/")
@@ -280,6 +281,12 @@ def compare():
             yield dest, "conflict", text, cur    # edited locally, or never installed by us
 
 
+def legacy_agents():
+    """Agents installed before 1.2.0 sit directly in agents/: [(old, new)] for those not yet in their department folder."""
+    return [("agents/" + os.path.basename(d), d) for d in sorted(plan()) if d.startswith("agents/")
+            and os.path.isfile(local("agents/" + os.path.basename(d))) and not os.path.isfile(local(d))]
+
+
 def do_backup(quiet=False):
     os.makedirs(local("backups"), exist_ok=True)
     name = local("backups/workforce-%s.tgz" % datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
@@ -318,6 +325,20 @@ def cmd_install(a):
     if errs:
         print("The repository does not validate; nothing installed.\n  " + "\n  ".join(errs)); return 1
     print("system: %s | local: %s | version: %s" % (platform.system(), LOCAL, version()))
+    moves = legacy_agents()
+    for old, new in moves:
+        print("%-9s %s -> %s" % ("move", old, new))
+    if moves and not a.dry_run:
+        do_backup()
+        st = load_state()
+        for old, new in moves:      # a move, not a copy: two files with one agent name would collide
+            os.makedirs(os.path.dirname(local(new)), exist_ok=True)
+            os.replace(local(old), local(new))
+            if old in st["files"]:
+                st["files"][new] = st["files"].pop(old)
+        os.makedirs(os.path.dirname(local(STATE)), exist_ok=True)
+        with open(local(STATE), "w", encoding="utf-8") as f:
+            json.dump(st, f, indent=1, sort_keys=True)
     items = list(compare())
     todo = [i for i in items if i[1] != "same"]
     if not todo:
@@ -408,7 +429,7 @@ def cmd_publish(_):
             srcs = plan()[dest][1]
             (changed if len(srcs) == 1 else manual).append((dest, srcs, cur))
     known = {os.path.basename(p) for _, p in agent_files()}
-    new_agents = [f for f in sorted(os.listdir(local("agents"))) if f.endswith(".md") and f not in known] if os.path.isdir(local("agents")) else []
+    new_agents = sorted(os.path.relpath(p, local("agents")) for p in walk(local("agents")) if p.endswith(".md") and os.path.basename(p) not in known)
     if not changed and not manual and not new_agents:
         print("nothing to publish: local files match the repository"); return 0
     if changed:

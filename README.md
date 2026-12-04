@@ -1,4 +1,10 @@
-# Claude AI Workforce Operating System
+<p align="center"><img src="docs/assets/lazy-carl.png" alt="A person lying on their back with a cat, doing nothing" width="320"></p>
+
+# lazy-carl
+
+**The Claude AI Workforce Operating System.** Carl lies down; the workforce does the work.
+
+Documentation: https://aice09.github.io/lazy-carl/
 
 A version-controlled Claude Code configuration: 79 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, nine `project-*` skills and an `environment-check` startup skill.
 
@@ -7,8 +13,8 @@ This repository is the source of truth. `~/.claude` is where an approved version
 ## Install
 
 ```bash
-git clone https://github.com/aice09/claude-ai-workforce.git
-cd claude-ai-workforce
+git clone https://github.com/aice09/lazy-carl.git
+cd lazy-carl
 ./scripts/install.sh
 ```
 
@@ -29,7 +35,7 @@ In an existing repository: `/project-status`, `/project-continue`, `/project-rev
 
 | Path | Contents | Installed to |
 |---|---|---|
-| `agents/<department>/` | Agent definitions | `~/.claude/agents/` (flat) |
+| `agents/<department>/` | Agent definitions | `~/.claude/agents/<department>/` |
 | `skills/` | `project-*` skills, generated from `templates/` | `~/.claude/skills/` |
 | `commands/` | Upstream catalog commands | `~/.claude/commands/` |
 | `templates/` | Project prompts and the MkDocs documentation scaffold | `~/.claude/templates/` |

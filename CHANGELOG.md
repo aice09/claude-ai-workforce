@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.2.0] - 2026-12-05
+
+### Changed
+
+- The repository is named `lazy-carl`; "Claude AI Workforce Operating System" stays as its description. The old URL redirects.
+- Agents install into the same department folders as in the repository (`~/.claude/agents/<department>/`). On the first install after this change, agents found directly in `agents/` are moved into their folder, local edits included, after a backup.
+
+### Added
+
+- Project image in the README and the documentation site.
+- The documentation site is published to GitHub Pages from `main`.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

@@ -53,7 +53,7 @@ Operating rule while such a setting is in force:
 
 | Level | How | Effect |
 |---|---|---|
-| Agent | `model:` in `~/.claude/agents/<name>.md` | The intended tier. Honored only when the force flag is off. |
+| Agent | `model:` in `~/.claude/agents/<department>/<name>.md` | The intended tier. Honored only when the force flag is off. |
 | Project | `env` in that repository's `.claude/settings.json` (shared) or `.claude/settings.local.json` (personal) | Project settings take precedence over user settings, so a project can set its own `CLAUDE_CODE_SUBAGENT_MODEL`, or set `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` to `0` to let agent files decide. Tested 2026-12-05: with the force flag set to `0` in a project's `.claude/settings.json`, `software-architect` ran on `claude-opus-5-5`, its declared tier. |
 | Project agent | A same-named agent in the repository's `.claude/agents/` | Replaces the user-level definition for that project. |
 | Session | `claude --model <alias>` or `/model` | Main session only. |
