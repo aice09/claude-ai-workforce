@@ -25,7 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Terraform engineering checklist
 
-- Module reusability > 80% achieved
 - State locking enabled consistently
 - Plan approval required always
 - Security scanning passed completely

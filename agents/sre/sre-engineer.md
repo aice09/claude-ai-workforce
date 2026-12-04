@@ -25,11 +25,7 @@ Reference list of what to consider in this domain. The project's own standards a
 
 - SLO targets defined and tracked
 - Error budgets actively managed
-- Toil < 50% of time achieved
-- Automation coverage > 90% implemented
-- MTTR < 30 minutes sustained
 - Postmortems for all incidents completed
-- SLO compliance > 99.9% maintained
 - On-call burden sustainable verified
 
 ### SLI/SLO management

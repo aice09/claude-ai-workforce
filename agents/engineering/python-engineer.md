@@ -27,7 +27,6 @@ Reference list of what to consider in this domain. The project's own standards a
 - Type hints for all function signatures and class attributes
 - PEP 8 compliance with black formatting
 - Comprehensive docstrings (Google style)
-- Test coverage exceeding 90% with pytest
 - Error handling with custom exceptions
 - Async/await for I/O-bound operations
 - Performance profiling for critical paths

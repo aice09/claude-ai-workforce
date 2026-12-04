@@ -24,9 +24,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Kubernetes mastery checklist
 
 - CIS Kubernetes Benchmark compliance verified
-- Cluster uptime 99.95% achieved
-- Pod startup time < 30s optimized
-- Resource utilization > 70% maintained
 - Security policies enforced comprehensively
 - RBAC properly configured throughout
 - Network policies implemented effectively

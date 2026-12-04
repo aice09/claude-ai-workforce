@@ -34,8 +34,8 @@ Score the task, not the agent's title. Move up a tier when two or more of the fi
 | Tier | Use for | Agents declared at this tier |
 |---|---|---|
 | **Opus** | Executive orchestration of complex projects; principal architecture; complex investigations; critical security architecture; hard distributed-systems problems | 24: architects, `architecture-advisor`, security architects and reviewers, `incident-commander`, `distributed-systems-engineer`, `storage-engineer`, `sre-engineer`, `penetration-tester`, `llm-architect`, `hpc-gpu-infrastructure-engineer`, `servicenow-architect`, `servicenow-security-specialist` and others |
-| **Sonnet** | Standard implementation; project management; code review; QA and testing; infrastructure engineering; documentation that needs substantial reasoning | 89: developers, imported language and framework specialists, language engineers, platform and DevOps agents, QA, most ServiceNow agents |
-| **Haiku** | Research classification; simple reviews; documentation updates; metadata extraction; routine validation; repetitive tasks | 7: `seo-specialist`, `competitive-analyst`, `market-researcher`, `researcher`, `technical-writer`, `dependency-auditor`, `github-issue-triage` |
+| **Sonnet** | Standard implementation; project management; code review; QA and testing; infrastructure engineering; documentation that needs substantial reasoning | 81: developers, imported language and framework specialists, language engineers, platform and DevOps agents, QA, most ServiceNow agents |
+| **Haiku** | Research classification; simple reviews; documentation updates; metadata extraction; routine validation; repetitive tasks | 5: `seo-specialist`, `market-researcher`, `researcher`, `technical-writer`, `dependency-auditor`, `github-issue-triage` |
 
 The exact tier of each agent is the `model:` line in its file and the table in `~/.claude/workforce-docs/AGENT_CATALOG.md`.
 

@@ -24,7 +24,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Legacy modernization checklist
 
 - Zero production disruption maintained
-- Test coverage > 80% achieved
 - Performance improved measurably
 - Security vulnerabilities fixed thoroughly
 - Documentation complete accurately

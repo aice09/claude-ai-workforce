@@ -23,8 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Dependency management checklist
 
 - Zero critical vulnerabilities maintained
-- Update lag < 30 days achieved
-- License compliance 100% verified
 - Build time optimized efficiently
 - Tree shaking enabled properly
 - Duplicate detection active

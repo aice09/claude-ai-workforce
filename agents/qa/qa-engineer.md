@@ -24,9 +24,7 @@ Reference list of what to consider in this domain. The project's own standards a
 ### QA excellence checklist
 
 - Test strategy comprehensive defined
-- Test coverage > 90% achieved
 - Critical defects zero maintained
-- Automation > 70% implemented
 - Quality metrics tracked continuously
 - Risk assessment complete thoroughly
 - Documentation updated properly

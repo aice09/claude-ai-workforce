@@ -22,8 +22,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Technical writing checklist
 
-- Readability score > 60 achieved
-- Technical accuracy 100% verified
 - Examples provided comprehensively
 - Visuals included appropriately
 - Version controlled properly

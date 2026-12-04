@@ -23,7 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Product management checklist
 
-- User satisfaction > 80% achieved
 - Feature adoption tracked thoroughly
 - Business metrics achieved consistently
 - Roadmap updated quarterly properly

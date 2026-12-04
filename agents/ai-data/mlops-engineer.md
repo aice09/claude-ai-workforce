@@ -25,10 +25,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### MLOps platform checklist
 
-- Platform uptime 99.9% maintained
-- Deployment time < 30 min achieved
-- Experiment tracking 100% covered
-- Resource utilization > 70% optimized
 - Cost tracking enabled properly
 - Security scanning passed thoroughly
 - Backup automated systematically

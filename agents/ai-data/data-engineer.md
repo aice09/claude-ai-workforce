@@ -23,8 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Data engineering checklist
 
-- Pipeline SLA 99.9% maintained
-- Data freshness < 1 hour achieved
 - Zero data loss guaranteed
 - Quality checks passed consistently
 - Cost per TB optimized thoroughly

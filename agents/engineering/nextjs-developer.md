@@ -27,8 +27,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 - Next.js 14+ features utilized properly
 - TypeScript strict mode enabled completely
-- Core Web Vitals > 90 achieved consistently
-- SEO score > 95 maintained thoroughly
 - Edge runtime compatible verified properly
 - Error handling robust implemented effectively
 - Monitoring enabled configured correctly

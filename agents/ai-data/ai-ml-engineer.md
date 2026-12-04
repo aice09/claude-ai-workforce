@@ -23,10 +23,7 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### ML engineering checklist
 
-- Inference latency < 100ms achieved
-- Throughput > 1000 RPS supported
 - Model size optimized for deployment
-- GPU utilization > 80%
 - Auto-scaling configured
 - Monitoring comprehensive
 - Versioning implemented

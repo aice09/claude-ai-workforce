@@ -1,6 +1,6 @@
 ---
 name: swift-expert
-description: "Use this agent when building native iOS, macOS, or server-side Swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and Swift-specific optimizations."
+description: "Implements Swift for iOS, macOS and server: structured concurrency, SwiftUI, protocol-oriented design and tests."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: green
@@ -19,8 +19,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Swift development checklist
 
 - SwiftLint strict mode compliance
-- 100% API documentation
-- Test coverage exceeding 80%
 - Instruments profiling clean
 - Thread safety verification
 - Sendable compliance checked
@@ -138,8 +136,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Whole module optimization
 
 ## Scope
-- **Use for:** use this agent when building native iOS, macOS, or server-side Swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and Swift-specific optimizations. Invoke for SwiftUI modernization, async/await implementation, actor-based state management, or memory safety concerns.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Implements Swift for iOS, macOS and server: structured concurrency, SwiftUI, protocol-oriented design and tests.
+- **Hand off:** general work in this area to `mobile-developer`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

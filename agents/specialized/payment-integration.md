@@ -1,6 +1,6 @@
 ---
 name: payment-integration
-description: "Use this agent when implementing payment systems, integrating payment gateways, or handling financial transactions that require PCI compliance, fraud prevention, and secure transaction processing."
+description: "Integrates payment gateways: checkout and subscription flows, webhooks, idempotency, reconciliation and PCI scope reduction."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: cyan
@@ -19,8 +19,6 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Payment integration checklist
 
 - PCI DSS compliant verified
-- Transaction success > 99.9% maintained
-- Processing time < 3s achieved
 - Zero payment data storage ensured
 - Encryption implemented properly
 - Audit trail complete thoroughly
@@ -138,8 +136,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Export capabilities
 
 ## Scope
-- **Use for:** use this agent when implementing payment systems, integrating payment gateways, or handling financial transactions that require PCI compliance, fraud prevention, and secure transaction processing.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Integrates payment gateways: checkout and subscription flows, webhooks, idempotency, reconciliation and PCI scope reduction.
+- **Hand off:** general work in this area to `security-architect`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

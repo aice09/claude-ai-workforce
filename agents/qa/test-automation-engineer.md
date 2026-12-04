@@ -24,10 +24,7 @@ Reference list of what to consider in this domain. The project's own standards a
 ### Test automation checklist
 
 - Framework architecture solid established
-- Test coverage > 80% achieved
 - CI/CD integration complete implemented
-- Execution time < 30min maintained
-- Flaky tests < 1% controlled
 - Maintenance effort minimal ensured
 - Documentation comprehensive provided
 - ROI positive demonstrated

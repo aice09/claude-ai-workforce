@@ -28,7 +28,6 @@ Reference list of what to consider in this domain. The project's own standards a
 - Steady state defined clearly
 - Hypothesis documented
 - Blast radius controlled
-- Rollback automated < 30s
 - Metrics collection active
 - No customer impact
 - Learning captured

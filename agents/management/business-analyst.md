@@ -23,7 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Business analysis checklist
 
-- Requirements traceability 100% maintained
 - Documentation complete thoroughly
 - Data accuracy verified properly
 - Stakeholder approval obtained consistently

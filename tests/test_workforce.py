@@ -1,5 +1,5 @@
 """Tests for scripts/workforce.py. Run: python3 -m unittest discover -s tests"""
-import importlib.util, io, os, shutil, sys, tempfile, unittest
+import importlib.util, io, json, os, shutil, sys, tempfile, unittest
 from contextlib import redirect_stdout
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -9,6 +9,7 @@ spec.loader.exec_module(wf)
 
 
 class Args:
+    prune = False
     yes = False
     dry_run = False
 
@@ -48,6 +49,26 @@ class Repository(unittest.TestCase):
         self.assertIn('href="../diagrams/page-1.mmd"', out)
         self.assertIn("    ```text\n    flowchart TB\n        A --> B\n    ```", out)
         self.assertEqual(out.count("```mermaid"), 1)
+
+    def test_approval_gate(self):
+        s = importlib.util.spec_from_file_location("gate", os.path.join(REPO, "hooks", "approval-gate.py"))
+        gate = importlib.util.module_from_spec(s); s.loader.exec_module(gate)
+        def d(cmd, mode="", **extra):
+            out = gate.decide(dict(tool_input={"command": cmd}, **extra), mode)
+            return out and out["hookSpecificOutput"]["permissionDecision"]
+        for cmd in ("git push origin main", "git -C repo push", "git tag v1.0.0", "gh pr merge 3 --squash", "gh release create v1",
+                    "cargo publish", "docker push a/b", "helm upgrade x ./c", "kubectl -n a delete pod x", "kubectl rollout restart deploy/x",
+                    "argocd app sync x", "terraform apply", "ansible-playbook site.yml", "cd x && git push", "vercel --prod"):
+            self.assertEqual(d(cmd), "ask", cmd)
+        for cmd in ("git status", "git tag -l", "git tag", "git log --oneline", "kubectl -n a get pods", "helm template x", "terraform plan",
+                    "ansible-playbook site.yml --check", "gh pr view 3", "gh release list", "docker build .", "npm test"):
+            self.assertIsNone(d(cmd), cmd)
+        self.assertEqual(d("git push", agent_id="worker-1"), "deny")      # a subagent or teammate is never asked
+        self.assertEqual(d("git push", "deny"), "deny")
+        self.assertIsNone(d("git push", "off"))
+        self.assertIsNone(gate.decide({"tool_input": {"file_path": "x"}}))
+        hooks = json.loads(wf.read(os.path.join(REPO, "hooks", "hooks.json")))
+        self.assertIn("approval-gate.py", hooks["hooks"]["PreToolUse"][0]["hooks"][0]["command"])
 
     def test_environment_engineer_keeps_its_safety_rules(self):
         agent = wf.read(os.path.join(REPO, "agents", "platform", "environment-engineer.md"))
@@ -133,6 +154,7 @@ class Install(unittest.TestCase):
         self.assertEqual(len([f for f in wf.walk(wf.local("agents")) if f.endswith(".md")]), n)
         self.assertTrue(os.path.isfile(wf.local("agents/qa/code-reviewer.md")))
         self.assertTrue(os.path.isfile(wf.local("skills/project-init/SKILL.md")))
+        self.assertTrue(os.path.isfile(wf.local("hooks/approval-gate.py")))
         self.assertTrue(os.path.isfile(wf.local("workforce/operating-system.md")))
         for personal in ("settings.json", "CLAUDE.md", ".credentials.json"):
             with open(os.path.join(wf.LOCAL, personal)) as fh:
@@ -173,6 +195,29 @@ class Install(unittest.TestCase):
         self.assertFalse(os.path.exists(wf.local("agents/servicenow")) and os.listdir(wf.local("agents/servicenow")))
         self.assertTrue(os.path.isfile(wf.local("agents/specialized/servicenow/servicenow-architect.md")))
         self.assertEqual(wf.check_local(), [])
+
+    def test_prune_removes_only_unchanged_files_that_left_the_repository(self):
+        quiet(wf.cmd_install, Args())
+        import json as j
+        st = wf.load_state()
+        for name in ("agents/gone.md", "agents/gone-edited.md"):
+            with open(wf.local(name), "w") as fh:
+                fh.write("installed text")
+            st["files"][name] = wf.sha("installed text")
+        with open(wf.local(wf.STATE), "w") as fh:
+            j.dump(st, fh)
+        with open(wf.local("agents/gone-edited.md"), "a") as fh:
+            fh.write(" plus my edit")
+        with open(wf.local("agents/my-own.md"), "w") as fh:
+            fh.write("---\nname: my-own\ndescription: mine\n---\n")
+        a = Args(); a.prune = True
+        with open(wf.local("agents/qa/code-reviewer.md"), "a") as fh:     # so that the install has something to do
+            fh.write("\n")
+        a.yes = True
+        quiet(wf.cmd_install, a)
+        self.assertFalse(os.path.exists(wf.local("agents/gone.md")))
+        self.assertTrue(os.path.isfile(wf.local("agents/gone-edited.md")))
+        self.assertTrue(os.path.isfile(wf.local("agents/my-own.md")))
 
     def test_backup_excludes_credentials_and_restores(self):
         quiet(wf.cmd_install, Args())

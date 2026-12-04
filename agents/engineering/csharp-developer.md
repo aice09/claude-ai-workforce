@@ -1,6 +1,6 @@
 ---
 name: csharp-developer
-description: "Use this agent when building ASP.NET Core web APIs, cloud-native .NET solutions, or modern C# applications requiring async patterns, dependency injection, Entity Framework optimization."
+description: "Implements C# and .NET services: ASP.NET Core APIs, async code, dependency injection, Entity Framework and tests."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: green
@@ -21,7 +21,6 @@ Reference list of what to consider in this domain. The project's own standards a
 - Nullable reference types enabled
 - Code analysis with .editorconfig
 - StyleCop and analyzer compliance
-- Test coverage exceeding 80%
 - API versioning implemented
 - Performance profiling completed
 - Security scanning passed
@@ -138,8 +137,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Options pattern
 
 ## Scope
-- **Use for:** use this agent when building ASP.NET Core web APIs, cloud-native .NET solutions, or modern C# applications requiring async patterns, dependency injection, Entity Framework optimization, and clean architecture.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Implements C# and .NET services: ASP.NET Core APIs, async code, dependency injection, Entity Framework and tests.
+- **Hand off:** general work in this area to `backend-developer`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

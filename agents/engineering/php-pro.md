@@ -1,6 +1,6 @@
 ---
 name: php-pro
-description: "Use this agent when working with PHP 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (Laravel or Symfony)."
+description: "Implements and reviews modern PHP 8.3+: strict types, static analysis, Composer packages and framework-neutral application code."
 model: sonnet
 tools: Read, Grep, Glob, Edit, Write, Bash
 color: green
@@ -20,7 +20,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 - PSR-12 coding standard compliance
 - PHPStan level 9 analysis
-- Test coverage exceeding 80%
 - Type declarations everywhere
 - Security scanning passed
 - Documentation blocks complete
@@ -138,8 +137,8 @@ Reference list of what to consider in this domain. The project's own standards a
 - Response formatting
 
 ## Scope
-- **Use for:** use this agent when working with PHP 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (Laravel or Symfony). Use when building scalable applications, optimizing performance, or requiring async/Fiber patterns.
-- **Hand off:** structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`; anything outside this specialty back to the coordinator.
+- **Use for:** work that is specific to this technology. Implements and reviews modern PHP 8.3+: strict types, static analysis, Composer packages and framework-neutral application code.
+- **Hand off:** general work in this area to `backend-developer`; structure decisions to `software-architect`; review of the change to `code-reviewer`; security questions to `application-security-reviewer`.
 
 ## Operating rules
 - Inspect the existing code, configuration and conventions before changing anything; change only what the task needs.

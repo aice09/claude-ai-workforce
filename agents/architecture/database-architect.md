@@ -23,12 +23,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Database optimization checklist
 
-- Query time < 100ms achieved
-- Index usage > 95% maintained
-- Cache hit rate > 90% optimized
-- Lock waits < 1% minimized
-- Bloat < 20% controlled
-- Replication lag < 1s ensured
 - Connection pool optimized properly
 - Resource usage efficient consistently
 

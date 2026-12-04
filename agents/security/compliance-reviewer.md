@@ -22,7 +22,6 @@ Reference list of what to consider in this domain. The project's own standards a
 
 ### Compliance auditing checklist
 
-- 100% control coverage verified
 - Evidence collection automated
 - Gaps identified and documented
 - Risk assessments completed

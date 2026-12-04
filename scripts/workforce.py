@@ -27,7 +27,7 @@ TOOLS = {"Read", "Grep", "Glob", "Edit", "Write", "Bash", "WebSearch", "WebFetch
 AGENT_FIELDS = {"name", "description", "model", "tools", "color"}
 SKILL_FIELDS = {"name", "description", "argument-hint", "disable-model-invocation", "user-invocable", "allowed-tools"}
 # Directories and files of the local install that backup/restore cover. Never credentials.
-MANAGED = ["agents", "skills", "commands", "templates", "workforce", "workforce-docs", "rules", "CLAUDE.md", "settings.json"]
+MANAGED = ["agents", "skills", "commands", "templates", "hooks", "workforce", "workforce-docs", "rules", "CLAUDE.md", "settings.json"]
 NEVER = (".credentials", "credentials", ".env", "projects", "sessions", "history.jsonl", "plugins", "mcp")
 FORBIDDEN = [
     ("private IPv4 address", re.compile(r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b")),
@@ -115,6 +115,7 @@ def plan():
             rel = os.path.relpath(p, REPO).replace(os.sep, "/")
             if os.path.basename(p) != "README.md" or top == "templates":
                 add(rel, [rel])
+    add("hooks/approval-gate.py", ["hooks/approval-gate.py"])     # hooks.json is the plugin's wiring; settings are never written
     for dest, srcs in install_map():
         add(dest, srcs)
     return out
@@ -338,10 +339,25 @@ def cmd_status(_):
     st = load_state()
     orphans = sorted(set(st["files"]) - set(plan()))
     for o in orphans:
-        print("orphan    %s (installed earlier, no longer in the repository; not removed)" % o)
+        print("orphan    %s (installed earlier, no longer in the repository; `install --prune` removes it if unchanged)" % o)
     print("repository %s | installed %s | local %s" % (version(), st.get("version", "none"), LOCAL))
     print(", ".join("%d %s" % (v, k) for k, v in sorted(counts.items())) or "nothing to install")
     return 0 if set(counts) <= {"same"} else 1
+
+
+def prune(a):
+    """Removes unchanged files this tool installed that have left the repository. Only with --prune."""
+    if not getattr(a, "prune", False) or getattr(a, "dry_run", False):
+        return
+    st = load_state()
+    for o in sorted(set(st["files"]) - set(plan())):
+        if os.path.isfile(local(o)) and sha(read(local(o))) != st["files"][o]:
+            print("kept      %s (no longer in the repository, but changed locally)" % o); continue
+        if os.path.isfile(local(o)):
+            os.remove(local(o)); print("removed   %s" % o)
+        del st["files"][o]
+    with open(local(STATE), "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=1, sort_keys=True)
 
 
 def cmd_install(a):
@@ -369,6 +385,7 @@ def cmd_install(a):
         print("already up to date (%d files)" % len(items))
         if not a.dry_run:
             save_state(items, set())
+            prune(a)
         return 0
     if a.dry_run:
         for dest, kind, _, _ in todo:
@@ -393,10 +410,11 @@ def cmd_install(a):
         os.makedirs(os.path.dirname(local(dest)), exist_ok=True)
         with open(local(dest), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        if dest.endswith(".sh"):
+        if dest.endswith((".sh", "approval-gate.py")):
             os.chmod(local(dest), 0o755)
         print("%-9s %s" % ("installed" if kind == "new" else "updated", dest))
     save_state(items, skipped)
+    prune(a)
     bad = check_local()
     print("\ninstalled version %s; %d kept local%s" % (version(), len(skipped), "" if not skipped else " (re-run with --yes to overwrite, or publish them)"))
     if bad:
@@ -406,6 +424,10 @@ def cmd_install(a):
     cm = local("CLAUDE.md")
     if not os.path.isfile(cm) or "CEO role" not in read(cm):
         print("\nYour CLAUDE.md is never edited by this tool. To activate the CEO role, add the text in\n  %s\nto %s" % (snippet, cm))
+    sj = local("settings.json")
+    if not os.path.isfile(sj) or "approval-gate" not in read(sj):
+        print("\nThe approval gate is installed but not switched on: your settings.json is never edited by this tool.\n"
+              "To switch it on, merge %s into %s" % (os.path.join(REPO, "examples", "hooks-settings.json"), sj))
     return 0
 
 
@@ -541,7 +563,9 @@ def main():
     c = sub.add_parser("catalog"); c.add_argument("--check", action="store_true"); c.set_defaults(fn=cmd_catalog)
     for name, fn in (("install", cmd_install), ("update", cmd_update)):
         p = sub.add_parser(name); p.add_argument("--yes", action="store_true", help="overwrite locally changed files without asking")
-        p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=fn)
+        p.add_argument("--dry-run", action="store_true")
+        p.add_argument("--prune", action="store_true", help="remove unchanged files that this tool installed and that left the repository")
+        p.set_defaults(fn=fn)
     r = sub.add_parser("restore"); r.add_argument("archive"); r.add_argument("--yes", action="store_true"); r.set_defaults(fn=cmd_restore)
     s = sub.add_parser("snippets"); s.add_argument("dir"); s.set_defaults(fn=cmd_snippets)
     a = ap.parse_args()
