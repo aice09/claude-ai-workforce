@@ -1,3 +1,7 @@
+---
+description: When to use Claude Code subagents, Agent Teams or separate sessions, with the documented limits of each.
+---
+
 # Orchestration: Main Session, Subagents, Agent Teams, Terminals
 
 Checked against the Claude Code documentation (version 2.1.323) on 2026-12-05. Delegation contracts, review rules and approval boundaries are in `~/.claude/workforce-docs/WORKFLOW_PLAYBOOK.md`.

@@ -45,6 +45,17 @@ Later:
 
 Backups are in `~/.claude/backups/`.
 
+### Or install as a Claude Code plugin
+
+```bash
+claude plugin marketplace add aice09/lazy-carl
+claude plugin install lazy-carl@lazy-carl
+```
+
+Inside a session the same is `/plugin marketplace add aice09/lazy-carl`, then `/plugin install lazy-carl@lazy-carl`. Remove it with `claude plugin uninstall lazy-carl@lazy-carl`.
+
+The plugin gives you the agents, the skills and the catalog commands, and nothing is copied into `~/.claude`. Two differences from the script install: names carry the plugin prefix (`/lazy-carl:project-init`, agent `lazy-carl:backend-developer`), and the templates and reference documents are not included. Use one method, not both, or every agent appears twice.
+
 Only want the agents, without the scripts? Copy the folders yourself: `cp -r agents/* ~/.claude/agents/`. You then manage updates by hand.
 
 ## Platforms

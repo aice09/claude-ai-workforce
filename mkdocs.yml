@@ -1,6 +1,7 @@
 site_name: lazy-carl
 site_url: https://aice09.github.io/lazy-carl/
-site_description: Agents, lifecycle, templates and skills for running software projects with Claude Code.
+site_description: lazy-carl is a Claude Code agent workforce - 120 specialist subagents, a CEO orchestrator, project lifecycle skills and templates, with install scripts for Linux and Windows.
+site_author: aice09
 repo_url: https://github.com/aice09/lazy-carl
 extra_css:
   - stylesheets/extra.css
@@ -8,6 +9,7 @@ hooks:
   - scripts/mkdocs_hooks.py
 theme:
   name: material
+  custom_dir: overrides
   favicon: assets/lazy-carl-logo.png
   features:
     - navigation.sections

@@ -1,3 +1,7 @@
+---
+description: WSL2 disk troubleshooting: compacting an ext4.vhdx, sparse VHDX, and fixing ERROR_SHARING_VIOLATION on wsl --manage.
+---
+
 # WSL2 troubleshooting
 
 How `environment-engineer` handles WSL2 storage problems. Command options change between WSL versions: check `wsl --version` and `wsl --help` on the machine, and the current Microsoft documentation, before relying on any `wsl --manage` example here.

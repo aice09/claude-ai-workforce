@@ -1,3 +1,7 @@
+---
+description: Choosing Opus, Sonnet or Haiku for Claude Code subagents, and how CLAUDE_CODE_SUBAGENT_MODEL overrides agent files.
+---
+
 # Model Selection
 
 Verified on 2026-12-05 with Claude Code 2.1.323 on the maintainer's account by running one request per alias.

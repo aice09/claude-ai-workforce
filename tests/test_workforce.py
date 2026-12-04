@@ -177,6 +177,7 @@ class Install(unittest.TestCase):
     def test_backup_excludes_credentials_and_restores(self):
         quiet(wf.cmd_install, Args())
         archive = wf.do_backup(quiet=True)
+        self.assertNotEqual(wf.do_backup(quiet=True), archive)      # same second: a new name, not an overwrite
         import tarfile
         with tarfile.open(archive) as tar:
             names = tar.getnames()

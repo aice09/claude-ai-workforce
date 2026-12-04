@@ -1,0 +1,17 @@
+{
+  "name": "lazy-carl",
+  "owner": {
+    "name": "aice09",
+    "url": "https://github.com/aice09"
+  },
+  "metadata": {
+    "description": "Claude AI Workforce Operating System: specialist agents and project skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "lazy-carl",
+      "source": "./",
+      "description": "Claude AI Workforce Operating System: specialist agents and project skills for Claude Code."
+    }
+  ]
+}
