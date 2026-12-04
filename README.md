@@ -86,6 +86,49 @@ More prompts, with the model to choose for each and what the workers run on: [pr
 
 In an existing repository: `/project-status`, `/project-continue`, `/project-review`, `/project-security`, `/project-architecture`, `/project-deploy`, `/project-document`, `/project-release`.
 
+## Subagents, Agent Teams or separate sessions
+
+| Use | When | What you do |
+|---|---|---|
+| The main session alone | A question, a one-file fix | Just ask |
+| **Subagents** (the default) | One bounded task, or several independent tasks whose results only need to come back as reports: a review, a security check, research, tests, one feature | Ask the CEO, or name the agent. They run inside your session |
+| **Agent Team** | Several substantial workstreams built at the same time, where the workers must talk to each other and agree shared contracts | One prompt in one session (below). Costs much more: every teammate is a full session |
+| **Separate sessions** you open yourself | Different repositories, or long unrelated work | One terminal and one `claude` per repository; tell each what the other owns |
+
+### Agent Teams
+
+**You do not open multiple sessions.** You type one prompt in one interactive session. That session becomes the lead and starts the teammates itself, all in the same terminal. Up and Down select a teammate, Enter lets you type to it.
+
+Teams are experimental in Claude Code and off by default: set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the `env` of your own `settings.json`. Say "agent team" in the prompt, otherwise Claude may use ordinary subagents.
+
+```text
+Create an agent team for this repository. Spawn three teammates and name
+them api, web and deploy:
+- api: use the backend-developer agent type; owns services/api
+- web: use the nextjs-developer agent type; owns apps/web
+- deploy: use the kubernetes-engineer agent type; owns deploy/helm
+Agree the API contract first; api owns it. Each teammate works in its own
+git worktree. Use Sonnet for each teammate. Wait for your teammates to
+complete their tasks before proceeding. Do not merge or deploy.
+```
+
+Customizing the team:
+
+| You want | Put this in the prompt |
+|---|---|
+| Names you can use later | "Name them `api`, `web` and `deploy`." The lead assigns names; telling it what to call each teammate makes them predictable. Then: "Ask the `web` teammate to..." |
+| How many | "Spawn 3 teammates." Three to five works for most work |
+| A role for each | One line per teammate: what it focuses on and what it owns |
+| One of this workforce's agents | "using the `backend-developer` agent type". Its tools, model and instructions apply |
+| A model | "Use Sonnet for each teammate", or a model per teammate |
+| Who owns which files | A directory per teammate; two teammates editing one file overwrite each other |
+| The lead to coordinate, not code | "Wait for your teammates to complete their tasks before proceeding." |
+| An end | "Ask the `web` teammate to shut down." The team is removed when the lead's session exits |
+
+Not customizable: the team's own name (it is derived from the session), a permission mode per teammate at start, and the team's files under `~/.claude/teams/`, which Claude Code overwrites: do not edit them.
+
+More prompts and the model to choose for each: [prompt playbook](docs/projects/prompt-playbook.md). Details: [subagents vs Agent Teams](docs/operations/subagents-vs-teams.md).
+
 ## Layout
 
 | Path | Contents | Installed to |

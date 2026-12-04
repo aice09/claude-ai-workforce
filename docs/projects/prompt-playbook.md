@@ -147,12 +147,14 @@ Before the first team:
 Team prompts:
 
 ```text
-Create an agent team for the PLM platform. Spawn three teammates:
-- one using the backend-developer agent type, owning services/api
-- one using the nextjs-developer agent type, owning apps/web
-- one using the kubernetes-engineer agent type, owning deploy/helm
-Agree the API contract first; backend-developer owns it. Each teammate works
-in its own git worktree. Use Sonnet for each teammate. Do not merge or deploy.
+Create an agent team for this repository. Spawn three teammates and name
+them api, web and deploy:
+- api: use the backend-developer agent type; owns services/api
+- web: use the nextjs-developer agent type; owns apps/web
+- deploy: use the kubernetes-engineer agent type; owns deploy/helm
+Agree the API contract first; api owns it. Each teammate works in its own
+git worktree. Use Sonnet for each teammate. Wait for your teammates to
+complete their tasks before proceeding. Do not merge or deploy.
 ```
 
 ```text
@@ -162,9 +164,23 @@ Have them challenge each other's findings, then give me one report.
 ```
 
 ```text
-Ask the frontend teammate to shut down. When all teammates are done, clean up
-the team.
+Ask the web teammate to shut down.
 ```
+
+Customizing a team:
+
+| You want | Put this in the prompt |
+|---|---|
+| Names you can use later | "Name them `api`, `web` and `deploy`." The lead assigns names; telling it what to call each teammate makes them predictable. Then: "Ask the `web` teammate to..." |
+| How many | "Spawn 3 teammates." Three to five works for most work |
+| A role for each | One line per teammate: what it focuses on and what it owns |
+| One of this workforce's agents | "using the `backend-developer` agent type". Its tools, model and instructions apply |
+| A model | "Use Sonnet for each teammate", or a model per teammate |
+| Who owns which files | A directory per teammate; two teammates editing one file overwrite each other |
+| The lead to coordinate, not code | "Wait for your teammates to complete their tasks before proceeding." |
+| An end | "Ask the `web` teammate to shut down." The team is removed when the lead's session exits |
+
+Not customizable: the team's own name (it is derived from the session), a permission mode per teammate at start, and the team's files under `~/.claude/teams/`, which Claude Code overwrites: do not edit them.
 
 What to expect:
 
