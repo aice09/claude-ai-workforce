@@ -1,6 +1,8 @@
 # lazy-carl
 
-![A person lying on their back with a cat, doing nothing](assets/lazy-carl.png){ width="320" }
+![A person lying on their back with a cat, doing nothing](assets/lazy-carl-logo.png){ width="320" }
+
+<small>Illustration by NikoHayesss on TikTok ([source](https://ph.pinterest.com/pin/890657263820899902/)).</small>
 
 **The Claude AI Workforce Operating System.** Carl lies down; the workforce does the work.
 

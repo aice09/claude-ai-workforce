@@ -1,12 +1,13 @@
-site_name: lazy-carl · Claude AI Workforce Operating System
+site_name: lazy-carl
 site_url: https://aice09.github.io/lazy-carl/
 site_description: Agents, lifecycle, templates and skills for running software projects with Claude Code.
 repo_url: https://github.com/aice09/lazy-carl
+extra_css:
+  - stylesheets/extra.css
 hooks:
   - scripts/mkdocs_hooks.py
 theme:
   name: material
-  logo: assets/lazy-carl-logo.png
   favicon: assets/lazy-carl-logo.png
   features:
     - navigation.sections
