@@ -22,12 +22,43 @@ Windows PowerShell: `.\scripts\install.ps1`. Both need Python 3.9 or newer.
 
 The installer backs up the managed parts of `~/.claude`, installs new files, updates files it installed before, and asks before overwriting anything you changed locally. It never touches `settings.json`, `CLAUDE.md`, credentials, MCP configuration, plugins or session data. After installing, add the text in `examples/CLAUDE.md.snippet` to your own `~/.claude/CLAUDE.md`.
 
+## Platforms
+
+| Platform | Install | Checked by CI |
+|---|---|---|
+| Linux, WSL2 | `./scripts/install.sh` | Yes: validate, tests, install |
+| Windows (PowerShell 7 or Windows PowerShell 5.1) | `.\scripts\install.ps1` | Yes: validate, tests, install |
+| macOS | `./scripts/install.sh` | No |
+
+Every script exists as `.sh` and `.ps1` and calls the same Python tool. The agents, skills and templates are plain Markdown and are the same on every platform.
+
+## Optional first step: check your workstation
+
+Before a project starts you can have the Environment Engineer inspect the machine. It is optional: `project-init` already runs a quick readiness check. Use this when the machine is new, the disk is tight, or builds fail for reasons that are not the code.
+
+```text
+CEO, before starting this project, ask the Environment Engineer to inspect
+my workstation.
+
+Identify missing dependencies, outdated tools, storage issues, cleanup
+opportunities, and configuration problems.
+
+Give me a report of what needs fixing. Do not delete anything or perform
+destructive cleanup without approval.
+
+Once the environment is ready, proceed with project initialization.
+```
+
+It reports first and changes nothing until you approve. `/environment-check full` does the same. See [environment engineering](docs/operations/environment-engineering.md).
+
 ## Use
 
 ```text
 CEO, initiate a new project called Talaan. Build a secure, trusted, fast, and
 scalable LDAPv3 directory server written in Rust.
 ```
+
+More prompts, with the model to choose for each and what the workers run on: [prompt playbook](docs/projects/prompt-playbook.md).
 
 In an existing repository: `/project-status`, `/project-continue`, `/project-review`, `/project-security`, `/project-architecture`, `/project-deploy`, `/project-document`, `/project-release`.
 

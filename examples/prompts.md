@@ -1,5 +1,7 @@
 # Example requests
 
+The full playbook, with the model to choose for each prompt and what the workers run on, is in [docs/projects/prompt-playbook.md](../docs/projects/prompt-playbook.md).
+
 New project, in an empty directory:
 
 ```text

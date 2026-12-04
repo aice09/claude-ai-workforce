@@ -39,6 +39,16 @@ class Repository(unittest.TestCase):
         md = "1. step\n\n    ```powershell\n    wsl --shutdown\n    ```\n\n```bash\ndf -h\n```\n\n```text\ncompact vdisk\n```\n"
         self.assertEqual(wf.snippets(md), [("powershell", "wsl --shutdown\n"), ("bash", "df -h\n")])
 
+    def test_diagrams_get_a_large_view_a_file_and_a_source_block(self):
+        s = importlib.util.spec_from_file_location("hooks", os.path.join(REPO, "scripts", "mkdocs_hooks.py"))
+        hooks = importlib.util.module_from_spec(s); s.loader.exec_module(hooks)
+        out, found = hooks.expand("# T\n\n```mermaid\nflowchart TB\n    A --> B\n```\n\n```bash\nls\n```\n", "page", "../")
+        self.assertEqual(found, {"page-1": "flowchart TB\n    A --> B\n"})
+        self.assertIn('href="../diagrams/page-1.html"', out)
+        self.assertIn('href="../diagrams/page-1.mmd"', out)
+        self.assertIn("    ```text\n    flowchart TB\n        A --> B\n    ```", out)
+        self.assertEqual(out.count("```mermaid"), 1)
+
     def test_environment_engineer_keeps_its_safety_rules(self):
         agent = wf.read(os.path.join(REPO, "agents", "platform", "environment-engineer.md"))
         skill = wf.read(os.path.join(REPO, "skills", "environment-check", "SKILL.md"))
@@ -158,6 +168,10 @@ class Install(unittest.TestCase):
         with open(wf.local("agents/qa/code-reviewer.md")) as fh:
             self.assertIn("my local customization", fh.read())     # moved, then kept as a conflict
         self.assertTrue(os.path.isfile(wf.local("agents/my-own.md")))
+        os.renames(wf.local("agents/specialized/servicenow"), wf.local("agents/servicenow"))    # a department that moved
+        quiet(wf.cmd_install, Args())
+        self.assertFalse(os.path.exists(wf.local("agents/servicenow")) and os.listdir(wf.local("agents/servicenow")))
+        self.assertTrue(os.path.isfile(wf.local("agents/specialized/servicenow/servicenow-architect.md")))
         self.assertEqual(wf.check_local(), [])
 
     def test_backup_excludes_credentials_and_restores(self):

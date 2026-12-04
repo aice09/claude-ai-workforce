@@ -2,6 +2,8 @@ site_name: lazy-carl · Claude AI Workforce Operating System
 site_url: https://aice09.github.io/lazy-carl/
 site_description: Agents, lifecycle, templates and skills for running software projects with Claude Code.
 repo_url: https://github.com/aice09/lazy-carl
+hooks:
+  - scripts/mkdocs_hooks.py
 theme:
   name: material
   logo: assets/lazy-carl-logo.png
@@ -22,6 +24,7 @@ markdown_extensions:
   - admonition
   - tables
   - attr_list
+  - pymdownx.details
   - toc: {permalink: true}
   - pymdownx.superfences:
       custom_fences:
@@ -50,6 +53,7 @@ nav:
       - Lifecycle and approval gates: projects/project-lifecycle.md
       - Initialization walkthrough: projects/project-initialization.md
       - Templates and skills: projects/project-templates.md
+      - Prompt playbook: projects/prompt-playbook.md
   - Operations:
       - Subagents vs Agent Teams: operations/subagents-vs-teams.md
       - Terminal management: operations/terminal-management.md

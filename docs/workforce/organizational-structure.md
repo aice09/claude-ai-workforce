@@ -27,9 +27,9 @@ flowchart TB
     CTO --> NET[Networking<br/>lead: network-engineer]
     CTO --> AI[AI/ML and Data Engineering<br/>lead: llm-architect]
     CTO --> QA[QA and Testing<br/>lead: qa-engineer]
-    CTO --> SN[ServiceNow<br/>lead: servicenow-architect]
     CTO --> DOC[Documentation<br/>lead: technical-writer]
     CTO --> SPEC[Specialized Engineering<br/>game, GitHub operations]
+    SPEC --> SN[ServiceNow sub-department<br/>lead: servicenow-architect]
 
     CISO --> SEC[Security and DevSecOps<br/>lead: security-architect]
 ```

@@ -15,7 +15,16 @@ cd lazy-carl
 ./scripts/install.sh
 ```
 
-On Windows PowerShell use `.\scripts\install.ps1`.
+On Windows (PowerShell 7 or Windows PowerShell 5.1):
+
+```powershell
+git clone https://github.com/aice09/lazy-carl.git
+Set-Location lazy-carl
+.\scripts\install.ps1 --dry-run
+.\scripts\install.ps1
+```
+
+Linux, WSL2 and Windows are validated, tested and installed in CI on every change. macOS uses the `.sh` scripts and is not tested in CI. Windows and WSL2 each have their own `~/.claude`: install in the one where you run Claude Code.
 
 What the installer does, in order:
 
@@ -43,6 +52,25 @@ CEO, initiate a new project called <name>. <one or two sentences>.
 ```
 
 The CEO runs intake and returns questions and a proposed team. It does not write code until you have approved scope, architecture and plan. See the [walkthrough](projects/project-initialization.md).
+
+## Optional: check your workstation first
+
+`project-init` runs a quick readiness check by itself. For a new machine, a tight disk, or environment failures, ask for the full inspection before starting:
+
+```text
+CEO, before starting this project, ask the Environment Engineer to inspect
+my workstation.
+
+Identify missing dependencies, outdated tools, storage issues, cleanup
+opportunities, and configuration problems.
+
+Give me a report of what needs fixing. Do not delete anything or perform
+destructive cleanup without approval.
+
+Once the environment is ready, proceed with project initialization.
+```
+
+The Environment Engineer writes a report and waits: installs, cleanup and configuration changes need your approval. See [environment engineering](operations/environment-engineering.md).
 
 ## Keeping up to date
 

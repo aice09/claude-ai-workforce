@@ -2,6 +2,19 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.3.0] - 2026-12-05
+
+### Added
+
+- Prompt playbook: ten prompts with the session model to choose, what the workers run on, and how to start an Agent Team from one session.
+- The optional workstation check before a project is described in the README, getting started and environment engineering.
+- Every diagram on the documentation site has a full-size view, a downloadable Mermaid file and a copyable source block.
+- CI validates and runs the tests on Windows, and runs the scripts under Windows PowerShell 5.1.
+
+### Changed
+
+- ServiceNow is a sub-department of Specialized Engineering (`agents/specialized/servicenow/`). The installer moves installed agents to their new folder.
+
 ## [1.2.0] - 2026-12-05
 
 ### Changed

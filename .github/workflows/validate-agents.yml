@@ -48,6 +48,9 @@ jobs:
 
   windows-install:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,4 +62,15 @@ jobs:
           $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP "claude"
           New-Item -ItemType Directory -Path $env:CLAUDE_CONFIG_DIR | Out-Null
           ./scripts/install.ps1
+          ./scripts/status.ps1
+      - name: Validate and test on Windows
+        run: |
+          ./scripts/validate.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m unittest discover -s tests
+      - name: Same scripts under Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP "claude"
+          ./scripts/install.ps1 --dry-run
           ./scripts/status.ps1

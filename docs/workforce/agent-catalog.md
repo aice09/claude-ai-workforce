@@ -109,7 +109,18 @@ Generated from `agents/` by `scripts/workforce.py catalog`. Do not edit by hand.
 | `mlops-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Builds ML platform and lifecycle automation: training pipelines, model registry, deployment, monitoring, and reproducibility. |
 | `model-evaluation-specialist` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Designs and runs evaluations for ML models, LLM prompts, and agents: datasets, graders, baselines, and regression gates. |
 
-## servicenow
+## specialized
+
+| Agent | Model | Tools | Responsibility |
+|---|---|---|---|
+| `game-designer` | `opus` | `Read, Grep, Glob, Bash` | Defines game loops, mechanics, progression, economy, balance, player experience, and testable game rules. |
+| `game-systems-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Designs and implements reusable game systems such as inventory, card battles, progression, quests, and economies. |
+| `game-tools-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Builds editor tools, asset pipelines, content validation, build automation, and developer workflows for game teams. |
+| `github-issue-triage` | `haiku` | `Read, Grep, Glob, Bash` | Classifies GitHub issues, checks likely duplicates, recommends existing labels, priority, missing details, and responsible agent roles. |
+| `github-operations-manager` | `sonnet` | `Read, Grep, Glob, Bash` | Audits and manages GitHub repository governance, settings, rulesets, Actions policy, templates, and access controls. |
+| `unity-gameplay-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Implements Unity gameplay systems, components, scenes, input, physics, UI integration, and automated tests. |
+
+## specialized/servicenow
 
 | Agent | Model | Tools | Responsibility |
 |---|---|---|---|
@@ -123,15 +134,4 @@ Generated from `agents/` by `scripts/workforce.py catalog`. Do not edit by hand.
 | `servicenow-itsm-specialist` | `sonnet` | `Read, Grep, Glob, WebSearch, WebFetch` | Designs and configures ServiceNow ITSM processes: Incident, Problem, Change, Request and Service Catalog, and Knowledge Management. |
 | `servicenow-security-specialist` | `opus` | `Read, Grep, Glob, Bash` | Reviews and designs ServiceNow security: ACLs and roles, application and script security, instance hardening, and compliance and audit readiness. |
 | `servicenow-test-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Tests ServiceNow applications: Automated Test Framework suites, regression and upgrade-compatibility testing, and deployment validation. |
-
-## specialized
-
-| Agent | Model | Tools | Responsibility |
-|---|---|---|---|
-| `game-designer` | `opus` | `Read, Grep, Glob, Bash` | Defines game loops, mechanics, progression, economy, balance, player experience, and testable game rules. |
-| `game-systems-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Designs and implements reusable game systems such as inventory, card battles, progression, quests, and economies. |
-| `game-tools-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Builds editor tools, asset pipelines, content validation, build automation, and developer workflows for game teams. |
-| `github-issue-triage` | `haiku` | `Read, Grep, Glob, Bash` | Classifies GitHub issues, checks likely duplicates, recommends existing labels, priority, missing details, and responsible agent roles. |
-| `github-operations-manager` | `sonnet` | `Read, Grep, Glob, Bash` | Audits and manages GitHub repository governance, settings, rulesets, Actions policy, templates, and access controls. |
-| `unity-gameplay-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Implements Unity gameplay systems, components, scenes, input, physics, UI integration, and automated tests. |
 
