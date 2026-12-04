@@ -20,7 +20,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCAL = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
 STATE = os.path.join("workforce", ".installed.json")
 GROUPS = ["executive", "management", "architecture", "engineering", "platform", "sre",
-          "security", "qa", "ai-data", "servicenow", "specialized"]
+          "security", "qa", "ai-data", "specialized", "specialized/servicenow"]
 MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
 MODEL_ID = re.compile(r"^claude-[a-z0-9-]+$")
 TOOLS = {"Read", "Grep", "Glob", "Edit", "Write", "Bash", "WebSearch", "WebFetch", "NotebookEdit"}
@@ -282,9 +282,11 @@ def compare():
 
 
 def legacy_agents():
-    """Agents installed before 1.2.0 sit directly in agents/: [(old, new)] for those not yet in their department folder."""
-    return [("agents/" + os.path.basename(d), d) for d in sorted(plan()) if d.startswith("agents/")
-            and os.path.isfile(local("agents/" + os.path.basename(d))) and not os.path.isfile(local(d))]
+    """Installed agents that sit in another folder than the repository gives them (flat before 1.2.0,
+    or a department that moved): [(old, new)]. Found by file name."""
+    have = {os.path.basename(p): os.path.relpath(p, LOCAL).replace(os.sep, "/") for p in walk(local("agents")) if p.endswith(".md")}
+    return [(have[os.path.basename(d)], d) for d in sorted(plan()) if d.startswith("agents/")
+            and os.path.basename(d) in have and not os.path.isfile(local(d))]
 
 
 def do_backup(quiet=False):

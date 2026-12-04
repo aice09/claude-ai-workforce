@@ -20,6 +20,21 @@ flowchart TB
 
 The `environment-check` skill carries this procedure. Claude loads it when a project is started, an unfamiliar repository is opened, a dependency is missing, a build or run fails for environmental reasons, or a deployment environment is being prepared. You can also type `/environment-check` or `/environment-check full`.
 
+Asking for it by hand, before a project (optional):
+
+```text
+CEO, before starting this project, ask the Environment Engineer to inspect
+my workstation.
+
+Identify missing dependencies, outdated tools, storage issues, cleanup
+opportunities, and configuration problems.
+
+Give me a report of what needs fixing. Do not delete anything or perform
+destructive cleanup without approval.
+
+Once the environment is ready, proceed with project initialization.
+```
+
 Checks are tiered so that ordinary work is not slowed down:
 
 | Tier | Who | What | When |

@@ -13,7 +13,7 @@
 | Security and DevSecOps | `security-architect` | `application-security-reviewer`, `infrastructure-security-reviewer`, `devsecops-engineer`, `penetration-tester`, `dependency-auditor`, `compliance-reviewer`, `identity-access-engineer` | Security requirements, reviews, controls | CISO, then the owner for risk acceptance |
 | QA and Testing | `qa-engineer` | `test-automation-engineer`, `code-reviewer`, `performance-engineer`, `debugging-specialist` | Test strategy, review of diffs, performance and regression evidence | CTO |
 | AI/ML and Data Engineering | `llm-architect` | `ai-ml-engineer`, `llm-inference-engineer`, `agent-engineer`, `mlops-engineer`, `data-scientist`, `model-evaluation-specialist` | AI features, models, evaluation | CTO |
-| ServiceNow | `servicenow-architect` | the nine other `servicenow-*` agents | Everything on the ServiceNow platform | CTO; CISO for access |
+| ServiceNow (sub-department of Specialized Engineering, `agents/specialized/servicenow/`) | `servicenow-architect` | the nine other `servicenow-*` agents | Everything on the ServiceNow platform | CTO; CISO for access |
 | Documentation and Technical Writing | `technical-writer` | — | Docs that match verified behavior | COO |
 | Specialized Engineering | none (direct to CEO) | `game-designer`, `game-systems-engineer`, `game-tools-engineer`, `unity-gameplay-engineer`, `github-operations-manager`, `github-issue-triage` | Game development; GitHub governance | CTO |
 | Product and Delivery | `product-manager` / `project-manager` | `business-analyst`, `requirements-analyst`, `researcher`, `release-manager`, `github-project-manager` | Requirements, plan, release coordination | CPO / COO |
