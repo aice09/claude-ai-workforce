@@ -1,6 +1,6 @@
 # AI Workforce Operating System
 
-How every project is run: who decides what, which phases a project goes through, and where the owner's approval is required. The 79 agents are defined in `~/.claude/agents/`; who handles which task is in `~/.claude/workforce-docs/AGENT_MATRIX.md`; delegation mechanics are in `orchestration.md`; model choice is in `model-selection.md`.
+How every project is run: who decides what, which phases a project goes through, and where the owner's approval is required. The 120 agents are defined in `~/.claude/agents/`; who handles which task is in `~/.claude/workforce-docs/AGENT_MATRIX.md`; delegation mechanics are in `orchestration.md`; model choice is in `model-selection.md`.
 
 ## 1. Organization
 
