@@ -1,3 +1,7 @@
+---
+description: Install lazy-carl into Claude Code on Linux, WSL2 or Windows with one command, activate the CEO role and run your first project.
+---
+
 # Getting started
 
 ## Requirements
@@ -25,6 +29,15 @@ Set-Location lazy-carl
 ```
 
 Linux, WSL2 and Windows are validated, tested and installed in CI on every change. macOS uses the `.sh` scripts and is not tested in CI. Windows and WSL2 each have their own `~/.claude`: install in the one where you run Claude Code.
+
+### Alternative: install as a plugin
+
+```bash
+claude plugin marketplace add aice09/lazy-carl
+claude plugin install lazy-carl@lazy-carl
+```
+
+The plugin provides the agents, skills and catalog commands with a `lazy-carl:` prefix (`/lazy-carl:project-init`). It does not include the templates or the reference documents, and it does not write to `~/.claude`. Use the plugin or the script install, not both: with both, every agent appears twice.
 
 What the installer does, in order:
 

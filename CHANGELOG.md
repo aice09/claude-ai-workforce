@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.5.0] - 2026-12-05
+
+### Added
+
+- The repository is a Claude Code plugin marketplace: `claude plugin marketplace add aice09/lazy-carl`, then `claude plugin install lazy-carl@lazy-carl`. The manifests are generated and checked by `validate`.
+- Documentation site: descriptive home page title, page descriptions, Open Graph and Twitter card tags.
+- README: three-step install, when to use subagents, Agent Teams or separate sessions, and how to customize a team.
+
+### Changed
+
+- The README and the site use the transparent image, with a credit to the illustrator; the site header shows the name only.
+
 ## [1.4.0] - 2026-12-05
 
 ### Added

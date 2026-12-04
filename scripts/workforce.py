@@ -4,7 +4,7 @@
 Standard library only, so it runs the same on Linux, macOS and Windows.
 
     workforce.py validate            check the repository (used by CI)
-    workforce.py catalog [--check]   regenerate docs/workforce/agent-catalog.md
+    workforce.py catalog [--check]   regenerate docs/workforce/agent-catalog.md and .claude-plugin/*.json
     workforce.py status              compare the repository with the local install
     workforce.py install [--yes] [--dry-run]
     workforce.py update  [--yes]     git pull --ff-only, then install
@@ -142,6 +142,22 @@ def catalog_text():
     return "\n".join(out)
 
 
+def plugin_texts():
+    """The Claude Code plugin and marketplace manifests, generated: {repo path: text}."""
+    desc = "Claude AI Workforce Operating System: specialist agents and project skills for Claude Code."
+    owner = {"name": "aice09", "url": "https://github.com/aice09"}
+    plugin = {"name": "lazy-carl", "version": version(), "description": desc, "author": owner,
+              "homepage": "https://aice09.github.io/lazy-carl/", "repository": "https://github.com/aice09/lazy-carl",
+              "license": "MIT", "icon": "./docs/assets/lazy-carl-logo.png", "keywords": ["agents", "subagents", "workforce", "project-management"],
+              # listed one by one: a plugin names agents after their folders otherwise, and READMEs would load as agents
+              "agents": ["./" + os.path.relpath(p, REPO).replace(os.sep, "/") for _, p in agent_files()],
+              "commands": ["./commands/subagent-catalog/%s.md" % c for c in ("fetch", "invalidate", "list", "search")]}
+    market = {"name": "lazy-carl", "owner": owner, "metadata": {"description": desc},
+              "plugins": [{"name": "lazy-carl", "source": "./", "description": desc}]}
+    return {".claude-plugin/plugin.json": json.dumps(plugin, indent=2) + "\n",
+            ".claude-plugin/marketplace.json": json.dumps(market, indent=2) + "\n"}
+
+
 def validate():
     errs = []
     def err(where, msg):
@@ -214,6 +230,9 @@ def validate():
     cat = os.path.join(REPO, "docs", "workforce", "agent-catalog.md")
     if not os.path.isfile(cat) or read(cat).rstrip() != catalog_text().rstrip():
         errs.append("docs/workforce/agent-catalog.md is out of date: run scripts/workforce.py catalog")
+    for rel, text in plugin_texts().items():
+        if not os.path.isfile(os.path.join(REPO, rel)) or read(os.path.join(REPO, rel)) != text:
+            errs.append("%s is out of date: run scripts/workforce.py catalog" % rel)
 
     try:
         for dest, (_, srcs) in plan().items():
@@ -482,7 +501,11 @@ def cmd_catalog(a):
         print("catalog up to date" if ok else "catalog out of date"); return 0 if ok else 1
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(catalog_text() + "\n")
-    print("wrote", os.path.relpath(p, REPO)); return 0
+    for rel, text in plugin_texts().items():
+        os.makedirs(os.path.dirname(os.path.join(REPO, rel)), exist_ok=True)
+        with open(os.path.join(REPO, rel), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    print("wrote", os.path.relpath(p, REPO), "and the plugin manifests"); return 0
 
 
 def snippets(text):

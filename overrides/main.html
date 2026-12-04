@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{# SEO: a descriptive home page title, and Open Graph / Twitter cards for link previews. #}
+{% block htmltitle %}
+  {% if page and page.is_homepage %}
+    <title>lazy-carl · Claude AI Workforce Operating System for Claude Code</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+{% block extrahead %}
+  {% set title = (page.title ~ " · " ~ config.site_name) if page and not page.is_homepage else "lazy-carl · Claude AI Workforce Operating System for Claude Code" %}
+  {% set description = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/lazy-carl-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/lazy-carl-logo.png">
+{% endblock %}

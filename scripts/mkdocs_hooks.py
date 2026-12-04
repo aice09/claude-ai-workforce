@@ -2,7 +2,7 @@
 import html, os, re
 
 DIAGRAMS = {}
-PAGE = """<!doctype html><meta charset="utf-8"><title>%s</title>
+PAGE = """<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>%s</title>
 <style>body{margin:1rem;font-family:sans-serif}.mermaid svg{max-width:none!important;height:auto}</style>
 <p><a href="%s.mmd" download>Download the Mermaid file</a></p>
 <pre class="mermaid">%s</pre>

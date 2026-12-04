@@ -1,3 +1,7 @@
+---
+description: lazy-carl: a Claude Code agent workforce with 120 specialist subagents, a CEO orchestrator, a nine-phase project lifecycle, skills and templates.
+---
+
 # lazy-carl
 
 ![A person lying on their back with a cat, doing nothing](assets/lazy-carl-logo.png){ width="320" }
