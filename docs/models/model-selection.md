@@ -1,5 +1,5 @@
 ---
-description: Choosing Opus, Sonnet or Haiku for Claude Code subagents, and how CLAUDE_CODE_SUBAGENT_MODEL overrides agent files.
+description: "Choosing Opus, Sonnet or Haiku for Claude Code subagents, and how CLAUDE_CODE_SUBAGENT_MODEL overrides agent files."
 ---
 
 # Model Selection

@@ -1,5 +1,5 @@
 ---
-description: A Claude Code PreToolUse hook that makes git push, tag, merge, publish, deploy and destroy commands wait for the owner's approval.
+description: "A Claude Code PreToolUse hook that makes git push, tag, merge, publish, deploy and destroy commands wait for the owner's approval."
 ---
 
 # Approval gate

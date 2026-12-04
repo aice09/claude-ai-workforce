@@ -1,5 +1,5 @@
 ---
-description: Install lazy-carl into Claude Code on Linux, WSL2 or Windows with one command, activate the CEO role and run your first project.
+description: "Install lazy-carl into Claude Code on Linux, WSL2 or Windows with one command, activate the CEO role and run your first project."
 ---
 
 # Getting started

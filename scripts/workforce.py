@@ -254,6 +254,9 @@ def validate():
             text = read(p)
         except UnicodeDecodeError:
             err(p, "not UTF-8 text"); continue
+        if p.endswith(".md") and os.sep + "docs" + os.sep in p and text.startswith("---\n"):
+            if frontmatter(text)[1]:     # MkDocs prints broken front matter as page text
+                err(p, "front matter does not parse: " + frontmatter(text)[1])
         rel = os.path.relpath(p, REPO).replace(os.sep, "/")
         if not rel.startswith(("scripts/workforce.py", "tests/")):
             for label, rx in FORBIDDEN:
