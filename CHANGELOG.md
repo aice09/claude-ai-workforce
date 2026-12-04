@@ -2,6 +2,13 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.0.1] - 2026-12-05
+
+### Changed
+
+- The repository is public. Vulnerabilities are reported through GitHub's private vulnerability reporting.
+- `main` is protected by a ruleset: pull request required, CI checks required, no force-push or deletion.
+
 ## [1.0.0] - 2026-12-05
 
 First release.

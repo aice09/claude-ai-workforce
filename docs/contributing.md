@@ -1,6 +1,6 @@
 # Contributing and governance
 
-Every change goes through a branch and a pull request, and CI must pass before it is merged to `main`. Run the same checks locally first:
+Every change goes through a branch and a pull request, and CI must pass before it is merged to `main`. A repository ruleset enforces this: direct pushes to `main` are rejected, and the `validate`, `windows-install` and `build` checks are required. Run the same checks locally first:
 
 ```bash
 ./scripts/validate.sh

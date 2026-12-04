@@ -26,4 +26,4 @@ API keys, tokens, credentials, private MCP configuration, personal settings, hos
 
 ## Reporting a problem
 
-Open a private issue in this repository, or contact the owner directly. Do not put details of an unfixed vulnerability in a public place.
+Use GitHub's private vulnerability reporting on this repository (Security tab, "Report a vulnerability"). Do not put details of an unfixed vulnerability in an issue, pull request or any other public place.
