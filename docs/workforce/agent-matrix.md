@@ -103,6 +103,54 @@ Legend: **E** existing (unchanged), **M** existing, section appended 2026-12-05,
 | OpenStack | `cloud-engineer` | A |
 | Kubernetes | `kubernetes-engineer`, `gitops-engineer` | M / C |
 
+## H. Imported specialists
+
+Added 2026-12-05 from the upstream catalog, reformatted to this workforce's structure and safety rules (**I**). Use one when the task is specific to its technology; the general agents in sections A to F stay the default owners.
+
+| Agent | Department | Use when the task needs |
+|---|---|---|
+| `angular-architect` | engineering | Architecting enterprise angular 15+ applications with complex state management, optimizing rxjs patterns, designing micro-frontend systems |
+| `azure-infra-engineer` | platform | Designing, deploying, or managing azure infrastructure with focus on network architecture, entra id integration, powershell automation, and bicep iac |
+| `build-engineer` | engineering | Optimize build performance, reduce compilation times, or scale build systems across growing teams |
+| `cli-developer` | engineering | Command-line tools and terminal applications that require intuitive command design, cross-platform compatibility, and optimized developer experience |
+| `competitive-analyst` | management | Analyze direct and indirect competitors, benchmark against market leaders, or develop strategies to strengthen competitive positioning and market advantage |
+| `cpp-pro` | engineering | High-performance c++ systems requiring modern c++20/23 features, template metaprogramming, or zero-overhead abstractions for systems programming, embedded systems |
+| `csharp-developer` | engineering | Asp.net core web apis, cloud-native .net solutions, or modern c# applications requiring async patterns, dependency injection, entity framework optimization |
+| `django-developer` | engineering | Django 4+ web applications, rest apis, or modernizing existing django projects with async views and enterprise patterns |
+| `docker-expert` | platform | Build, optimize, or secure docker container images and orchestration for production environments |
+| `dotnet-core-expert` | engineering | .net core applications requiring cloud-native architecture, high-performance microservices, modern c# patterns |
+| `electron-pro` | engineering | Electron desktop applications that require native os integration, cross-platform distribution, security hardening, and performance optimization |
+| `email-deliverability-engineer` | specialized | Configuring email authentication, integrating transactional or marketing email providers, diagnosing deliverability problems, or building compliant sending infrastructure |
+| `embedded-systems` | specialized | Developing firmware for resource-constrained microcontrollers, implementing rtos-based applications, or optimizing real-time systems where hardware constraints, latency guarantees |
+| `fastapi-developer` | engineering | Modern async python apis with fastapi, implementing pydantic v2 validation, dependency injection patterns, or deploying high-performance asgi applications |
+| `flutter-expert` | engineering | Cross-platform mobile applications with flutter 3+ that require custom ui implementation, complex state management, native platform integrations |
+| `graphql-architect` | engineering | Designing or evolving graphql schemas across microservices, implementing federation architectures, or optimizing query performance in distributed graphs |
+| `iot-engineer` | specialized | Designing and deploying iot solutions requiring expertise in device management, edge computing, cloud integration, and handling challenges like massive device scale |
+| `java-architect` | engineering | Designing enterprise java architectures, migrating spring boot applications, or establishing microservices patterns for scalable cloud-native systems |
+| `javascript-pro` | engineering | Build, optimize, or refactor modern javascript code for browser, node.js, or full-stack applications requiring es2023+ features, async patterns |
+| `kotlin-specialist` | engineering | Kotlin applications requiring advanced coroutine patterns, multiplatform code sharing, or android/server-side development with functional programming principles |
+| `laravel-specialist` | engineering | Laravel 10+ applications, architecting eloquent models with complex relationships, implementing queue systems for async processing, or optimizing api performance |
+| `market-researcher` | management | Analyze markets, understand consumer behavior, assess competitive landscapes, and size opportunities to inform business strategy and market entry decisions |
+| `mobile-developer` | engineering | Cross-platform mobile applications requiring native performance optimization, platform-specific features, and offline-first architecture |
+| `nlp-engineer` | ai-data | Production nlp systems, implementing text processing pipelines, developing language models, or solving domain-specific nlp tasks like named entity recognition, sentiment analysis |
+| `node-specialist` | engineering | Build, optimize, or debug node.js backend applications, apis, clis, or microservices requiring deep ecosystem knowledge and server-side javascript expertise |
+| `payment-integration` | specialized | Implementing payment systems, integrating payment gateways, or handling financial transactions that require pci compliance, fraud prevention, and secure transaction processing |
+| `php-pro` | engineering | Working with php 8.3+ projects that require strict typing, modern language features, and enterprise framework expertise (laravel or symfony) |
+| `powershell-5-1-expert` | platform | Automating windows infrastructure tasks requiring powershell 5.1 scripts with rsat modules for active directory, dns, dhcp, gpo management, or when building safe |
+| `powershell-7-expert` | platform | Cross-platform cloud automation scripts, azure infrastructure orchestration, or ci/cd pipelines requiring powershell 7+ with modern .net interop, idempotent operations |
+| `prompt-engineer` | ai-data | Design, optimize, test, or evaluate prompts for large language models in production systems |
+| `react-specialist` | engineering | Optimizing existing react applications for performance, implementing advanced react 18+ features, or solving complex state management and architectural challenges within react codebases |
+| `scrum-master` | management | Facilitation, process optimization, velocity improvement, or agile ceremony management—especially for sprint planning, retrospectives, impediment removal |
+| `seo-specialist` | specialized | Comprehensive seo optimization encompassing technical audits, keyword strategy, content optimization, and search rankings improvement |
+| `spring-boot-engineer` | engineering | Enterprise spring boot 3+ applications requiring microservices architecture, cloud-native deployment, or reactive programming patterns |
+| `sql-pro` | engineering | Optimize complex sql queries, design efficient database schemas, or solve performance issues across postgresql, mysql, sql server |
+| `swift-expert` | engineering | Native ios, macos, or server-side swift applications requiring advanced concurrency patterns, protocol-oriented architecture, and swift-specific optimizations |
+| `ux-researcher` | management | Conduct user research, analyze user behavior, or generate actionable insights to validate design decisions and uncover user needs |
+| `vue-expert` | engineering | Vue 3 applications that require composition api mastery, reactivity optimization, or nuxt 3 development with enterprise-scale performance concerns |
+| `webhook-engineer` | engineering | Consuming or delivering webhooks — signature verification, idempotent handlers, retry and backoff policies, event ordering, dead-letter queues |
+| `websocket-engineer` | engineering | Implementing real-time bidirectional communication features using websockets, socket.io, or similar technologies at scale |
+| `windows-infra-admin` | platform | Managing windows server infrastructure, active directory, dns, dhcp, and group policy configurations, especially for enterprise-scale deployments requiring safe automation and compliance |
+
 ## G. ServiceNow department
 
 All created 2026-12-05 (**C**). Full responsibility matrix, overlaps and standards: [servicenow.md](servicenow.md).

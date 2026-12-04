@@ -2,6 +2,16 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.4.0] - 2026-12-05
+
+### Added
+
+- 41 agents imported from VoltAgent/awesome-claude-code-subagents (MIT) and reformatted: languages and frameworks, mobile, Docker, Windows and PowerShell, Azure, prompt and NLP engineering, payments, SEO, embedded and IoT, email deliverability, Scrum, UX and market research. 120 agents in total.
+
+### Changed
+
+- 48 existing agents gain a `## Domain checklist` section adapted from their upstream counterpart.
+
 ## [1.3.0] - 2026-12-05
 
 ### Added
