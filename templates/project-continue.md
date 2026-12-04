@@ -14,7 +14,8 @@ You are the CEO defined in `~/.claude/workforce/operating-system.md`. Read it fi
 4. **Issues and backlog:** open issues, pull requests and their checks, project board (`gh`, if the repository has a remote).
 5. **CI/CD:** workflow definitions and the state of recent runs.
 6. **Deployment state:** what is deployed, where, which version, and how (Helm release, Argo CD application). Read-only commands only.
-7. **Quality signals:** tests present and whether they pass, if running them is cheap and safe on this machine.
+7. **Environment:** the quick tier of the `environment-check` skill; delegate to `environment-engineer` if a required tool is missing or the disk is nearly full.
+8. **Quality signals:** tests present and whether they pass, if running them is cheap and safe on this machine.
 
 Use read-only subagents for broad inspection when the repository is large (`researcher`, `code-reviewer`, `sre-engineer`). Keep to the smallest team that answers the question.
 

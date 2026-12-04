@@ -2,6 +2,19 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.1.0] - 2026-12-05
+
+### Added
+
+- Environment Engineering and Developer Workstation Operations department with one agent, `environment-engineer` (79 agents).
+- `environment-check` skill: a tiered readiness check that runs at project start and on environment failures.
+- Guides: environment engineering, WSL2 troubleshooting, developer workstation cleanup.
+- CI: the PowerShell and bash examples in the documentation are syntax-checked.
+
+### Changed
+
+- `project-init` and `project-continue` include the environment readiness check.
+
 ## [1.0.1] - 2026-12-05
 
 ### Changed

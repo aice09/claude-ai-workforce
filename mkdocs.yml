@@ -49,6 +49,9 @@ nav:
   - Operations:
       - Subagents vs Agent Teams: operations/subagents-vs-teams.md
       - Terminal management: operations/terminal-management.md
+      - Environment engineering: operations/environment-engineering.md
+      - WSL2 troubleshooting: operations/wsl2-troubleshooting.md
+      - Developer workstation cleanup: operations/developer-workstation-cleanup.md
       - Synchronization: operations/synchronization.md
       - Security: operations/security.md
   - Architecture:

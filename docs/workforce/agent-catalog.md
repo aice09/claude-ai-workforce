@@ -2,7 +2,7 @@
 
 Generated from `agents/` by `scripts/workforce.py catalog`. Do not edit by hand.
 
-- **Total agents:** 78
+- **Total agents:** 79
 - **Who handles which task:** [agent-matrix.md](agent-matrix.md)
 - **Model tiers:** [model-selection.md](../models/model-selection.md)
 
@@ -52,6 +52,7 @@ Generated from `agents/` by `scripts/workforce.py catalog`. Do not edit by hand.
 | Agent | Model | Tools | Responsibility |
 |---|---|---|---|
 | `cloud-engineer` | `sonnet` | `Read, Grep, Glob, Bash, WebSearch, WebFetch` | Designs and reviews private and public cloud infrastructure: OpenStack, and AWS/GCP/Azure when used. |
+| `environment-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash, WebSearch, WebFetch` | First-line environment and workstation specialist: inspects OS, shells, WSL2, toolchains, storage and dependencies, explains problems, and safely prepares the environment before other agents work. |
 | `gitops-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Builds and reviews Argo CD GitOps delivery: applications, sync policy, per-environment Helm values, promotion, drift, and rollback. |
 | `hpc-gpu-infrastructure-engineer` | `opus` | `Read, Grep, Glob, Bash, WebSearch, WebFetch` | Designs and troubleshoots HPC and GPU infrastructure: schedulers, GPU operators, InfiniBand/RDMA, and parallel storage. |
 | `infrastructure-as-code-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Writes and reviews Infrastructure as Code (Terraform/OpenTofu, Ansible): modules, state, plans, and drift. |

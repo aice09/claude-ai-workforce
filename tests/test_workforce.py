@@ -35,6 +35,20 @@ class Repository(unittest.TestCase):
     def test_repository_validates(self):
         self.assertEqual(wf.validate(), [])
 
+    def test_snippets_are_extracted_and_dedented(self):
+        md = "1. step\n\n    ```powershell\n    wsl --shutdown\n    ```\n\n```bash\ndf -h\n```\n\n```text\ncompact vdisk\n```\n"
+        self.assertEqual(wf.snippets(md), [("powershell", "wsl --shutdown\n"), ("bash", "df -h\n")])
+
+    def test_environment_engineer_keeps_its_safety_rules(self):
+        agent = wf.read(os.path.join(REPO, "agents", "platform", "environment-engineer.md"))
+        skill = wf.read(os.path.join(REPO, "skills", "environment-check", "SKILL.md"))
+        for phrase in ("Old or large does not mean safe to delete", "Docker volumes", "virtual disks",
+                       "`wsl --shutdown` does not release every handle", "require approval", "names where it runs"):
+            self.assertIn(phrase, agent)
+        self.assertNotIn("Agent", wf.frontmatter(agent)[0]["tools"])
+        self.assertIn("environment-engineer", skill)
+        self.assertIn("Remediation needs approval", skill)
+
     def test_forbidden_patterns(self):
         hits = lambda s: [label for label, rx in wf.FORBIDDEN if rx.search(s)]
         self.assertIn("private IPv4 address", hits("ssh ops@10." + "1.2.3"))
