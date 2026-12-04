@@ -1,5 +1,5 @@
 ---
-description: lazy-carl: a Claude Code agent workforce with 110 specialist subagents, a CEO orchestrator, a nine-phase project lifecycle, skills and templates.
+description: "lazy-carl: a Claude Code agent workforce with 110 specialist subagents, a CEO orchestrator, a nine-phase project lifecycle, skills and templates."
 ---
 
 # lazy-carl

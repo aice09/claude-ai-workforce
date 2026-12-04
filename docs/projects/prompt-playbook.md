@@ -1,5 +1,5 @@
 ---
-description: Copyable Claude Code prompts for subagents and Agent Teams, with the model to choose for each and how to name and customize a team.
+description: "Copyable Claude Code prompts for subagents and Agent Teams, with the model to choose for each and how to name and customize a team."
 ---
 
 # Prompt playbook

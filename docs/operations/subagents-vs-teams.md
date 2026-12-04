@@ -1,5 +1,5 @@
 ---
-description: When to use Claude Code subagents, Agent Teams or separate sessions, with the documented limits of each.
+description: "When to use Claude Code subagents, Agent Teams or separate sessions, with the documented limits of each."
 ---
 
 # Orchestration: Main Session, Subagents, Agent Teams, Terminals

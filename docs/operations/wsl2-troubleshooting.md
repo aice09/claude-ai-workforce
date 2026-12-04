@@ -1,5 +1,5 @@
 ---
-description: WSL2 disk troubleshooting: compacting an ext4.vhdx, sparse VHDX, and fixing ERROR_SHARING_VIOLATION on wsl --manage.
+description: "WSL2 disk troubleshooting: compacting an ext4.vhdx, sparse VHDX, and fixing ERROR_SHARING_VIOLATION on wsl --manage."
 ---
 
 # WSL2 troubleshooting
