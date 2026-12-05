@@ -93,6 +93,20 @@ class Independent(Isolated):
         self.git("checkout", "-q", "-b", "main")
         self.assertEqual(d("git push", INDEPENDENT, cwd=self.proj), "ask")
         self.assertEqual(d("git push", INDEPENDENT, cwd=self.tmp.name), "ask")           # not a repository: fail closed
+        self.assertEqual(d("git push origin HEAD", INDEPENDENT, cwd=self.proj), "ask")    # HEAD is main here
+        self.assertEqual(d("git push origin @", INDEPENDENT, cwd=self.proj), "ask")
+        self.git("checkout", "-q", "feat/x")
+        self.assertEqual(d("git push origin HEAD", INDEPENDENT, cwd=self.proj), "delegated")
+
+    def test_tag_pushes_are_releases(self):
+        self.git("init", "-q", "-b", "feat/x")
+        self.git("-c", "user.email=t@users.noreply.github.com", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x")
+        self.git("tag", "v1.2.0")
+        pol = policy("independent")      # push on, release off
+        for cmd in ("git push --tags", "git push origin --follow-tags", "git push origin refs/tags/v1.2.0", "git push origin v1.2.0"):
+            self.assertEqual(d(cmd, pol, cwd=self.proj), "ask", cmd)
+            self.assertEqual(d(cmd, INDEPENDENT, cwd=self.proj), "delegated", cmd)    # release authorized there
+        self.assertEqual(d("git push origin feat/x", pol, cwd=self.proj), "delegated")
 
     def test_deployment_needs_a_named_authorized_environment(self):
         self.assertEqual(d("kubectl apply -f k8s/", INDEPENDENT), "ask")
@@ -136,6 +150,10 @@ class Delegation(unittest.TestCase):
                 ev["agent_type"] = agent
             self.assertEqual(P.evaluate(ev, INDEPENDENT)["decision"], "deny", agent)
 
+    def test_plugin_prefix_is_ours_only(self):
+        self.assertEqual(d("helm upgrade app ./c --kube-context staging", INDEPENDENT, agent="lazy-carl:sre-engineer"), "delegated")
+        self.assertEqual(d("helm upgrade app ./c --kube-context staging", INDEPENDENT, agent="other:sre-engineer"), "deny")
+
     def test_main_session_started_with_agent_is_the_ceo(self):
         ev = {"tool_name": "Bash", "tool_input": {"command": "git push origin feat/x"}, "agent_type": "backend-developer"}
         self.assertEqual(P.evaluate(ev, INDEPENDENT)["decision"], "delegated")
@@ -163,8 +181,12 @@ class Records(Isolated):
         self.assertEqual(d(cli % "qa-engineer", INDEPENDENT), "deny")                          # the CEO posing as a lead
         self.assertEqual(d(cli % "owner", INDEPENDENT), "deny")                                # nobody but the owner
         self.assertEqual(d(cli % "ceo", INDEPENDENT), "delegated")
+        self.assertEqual(d("cd hooks && python3 -m lazy_carl_policy record --as owner --action code_review --summary x", INDEPENDENT), "deny")
+        self.assertEqual(d("python3 -c 'import lazy_carl_policy'", INDEPENDENT), "ask")
 
     def test_record_refuses_unauthorized_actions_and_keeps_history(self):
+        with self.assertRaises(SystemExit):
+            P.main(["record", "--as", "owner", "--action", "code_review", "--summary", "x"])
         with redirect_stdout(io.StringIO()):
             self.assertEqual(P.main(["record", "--as", "backend-developer", "--action", "code_review", "--summary", "lgtm token=abcdefgh"]), 3)
             self.assertEqual(P.main(["record", "--as", "code-reviewer", "--action", "code_review", "--summary", "PR 12"]), 0)

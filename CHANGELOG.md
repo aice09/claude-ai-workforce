@@ -9,7 +9,7 @@ All notable changes to this project are recorded here. The format follows Keep a
 - **CEO Mode.** Two operating profiles for the CEO: **Supervised** (the default, the behavior so far) and **Independent** (the CEO decides implementation and architecture, runs the backlog to completion, and pushes, merges, releases and deploys within its policy, with one completion report at the end). Switch with `/ceo-mode`, natural language, or `scripts/ceo-mode.sh` / `.ps1`; a switch from inside Claude Code always goes to the owner's permission prompt.
 - Authority hierarchy (owner, CEO, department leads, specialists) with role-based delegation, a JSON policy (`~/.claude/lazy-carl/ceo-policy.json`, or per project) with schema validation and secure defaults, decision records (`lazy_carl_policy.py record`, checked against the real caller), approval history and an audit log of every gate decision with secrets redacted.
 - Hard boundaries enforced in both modes: production data deletion, infrastructure destruction, credential disclosure (denied by default) and change, access policy changes, disabling security controls, spending, force-push, and any change to the CEO policy, the gate or `settings.json`.
-- `hooks/lazy_carl_policy.py` (policy and decision logic, also the CEO Mode command line), installed next to the gate; `examples/ceo-policy.json`; the `ceo-mode` skill; CEO Mode documentation; 27 tests.
+- `hooks/lazy_carl_policy.py` (policy and decision logic, also the CEO Mode command line), installed next to the gate; `examples/ceo-policy.json`; the `ceo-mode` skill; CEO Mode documentation; 29 tests.
 
 ### Changed
 

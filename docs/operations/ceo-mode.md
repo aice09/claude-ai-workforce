@@ -47,7 +47,7 @@ When Claude makes the switch, the approval gate sends it to your permission prom
 | Routine security findings, vulnerability fixes | `security-architect`, `application-security-reviewer` fix and validate | the same | decision record |
 | Backlog priority | `product-manager`, `project-manager` | the same | decision record |
 | Commits on feature branches | Claude Code permissions | Claude Code permissions | not gated |
-| `git push` | Owner | CEO, to a branch that is not protected | approval gate |
+| `git push` | Owner | CEO, to a branch that is not protected (`HEAD` and `@` resolve to the current branch). Pushing tags (`--tags`, `--follow-tags`, `refs/tags/`, an existing tag name) counts as a release | approval gate |
 | Merge a pull request | Owner | CEO, if `authorized_merge` | approval gate |
 | Tag, release, publish a package or image | Owner | CEO or `release-manager`, if `authorized_release` | approval gate |
 | Deploy (Helm, kubectl, Argo CD, Terraform apply, hosting CLIs) | Owner | CEO or `sre-engineer`, if `authorized_deployment`, to a named authorized environment | approval gate |
@@ -81,7 +81,7 @@ These always need the owner, in both modes. A policy can set each to `owner_appr
 
 The approval gate (`hooks/approval-gate.py`) is a Claude Code `PreToolUse` hook on `Bash`, `PowerShell`, `Edit`, `Write`, `MultiEdit` and `NotebookEdit`, plus an optional `PostToolUse` hook that records what ran. For each call it:
 
-1. Identifies the caller from the hook input that Claude Code supplies. No `agent_id` means the main session, the CEO. With `agent_id`, the caller is the subagent or teammate named in `agent_type`. A worker without a readable type is a specialist with no authority. Agent instructions cannot change these fields.
+1. Identifies the caller from the hook input that Claude Code supplies. With the plugin install, agent names carry the `lazy-carl:` prefix, which is removed; any other plugin's prefix leaves the caller with no authority. No `agent_id` means the main session, the CEO. With `agent_id`, the caller is the subagent or teammate named in `agent_type`. A worker without a readable type is a specialist with no authority. Agent instructions cannot change these fields.
 2. Splits the command at `&&`, `||`, `;`, `|`, `&`, newlines and `$(...)`, and classifies each part. The strictest result wins.
 3. Decides:
     - **deny** for a `deny` boundary, or for anything that needs the owner when a worker asked;

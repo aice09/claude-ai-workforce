@@ -251,7 +251,7 @@ RULES = [
 _COMPILED = [(c, re.compile(p, re.I | re.S)) for c, p in RULES]
 # Shell command separators, Bash and PowerShell. Splitting is not quote-aware, which errs to more, smaller segments.
 _SPLIT = re.compile(r"&&|\|\||[;\n|&]|\$\(|`|\)")
-_CLI = re.compile(r"(?:lazy_carl_policy\.py|ceo-mode\.(?:sh|ps1))\b[\"']?(?:\s+(\w[\w-]*)|\s*$)", re.I)
+_CLI = re.compile(r"(?:lazy_carl_policy(?:\.py)?|ceo-mode\.(?:sh|ps1))\b[\"']?(?:\s+(\w[\w-]*)|\s*$)", re.I)
 _READONLY_CLI = {"status", "history", "validate"}
 
 
@@ -279,7 +279,7 @@ def is_protected_path(path, cwd=None):
     return False
 
 
-_PROTECTED_TEXT = re.compile(r"(?:\.claude[/\\](?:lazy-carl|settings(?:\.local)?\.json|hooks)|ceo-policy\.json|approval-gate\.py|lazy_carl_policy\.py|ceo-mode\.(?:sh|ps1))", re.I)
+_PROTECTED_TEXT = re.compile(r"(?:\.claude[/\\](?:lazy-carl|settings(?:\.local)?\.json|hooks)|ceo-policy\.json|approval-gate|lazy_carl_policy|ceo-mode\.(?:sh|ps1))", re.I)
 
 
 def classify(command):
@@ -294,7 +294,7 @@ def classify(command):
         hits += [(cat, s) for s in segs]
     if _PROTECTED_TEXT.search(command):
         m = _CLI.search(command)
-        sub = (m.group(1) or "status").lower() if m else ""
+        sub = (m.group(1) or ("status" if "ceo-mode" in m.group(0).lower() else "")).lower() if m else ""
         if sub == "record":
             hits.append(("record", command))
         elif sub not in _READONLY_CLI or re.search(r"[>]|\btee\b|\bset-content\b|\bout-file\b", command, re.I):
@@ -308,12 +308,17 @@ def classify(command):
 
 # ------------------------------------------------------------------ decisions
 
+PLUGIN_PREFIX = "lazy-carl:"
+
+
 def actor(event):
     """('ceo', None) for the main session; ('agent', name) for a subagent or teammate.
     A worker whose type cannot be read is treated as a specialist with no authority."""
     if event.get("agent_id"):     # agent_type alone also appears on a main session started with --agent
         name = event.get("agent_type")
-        return "agent", (name if isinstance(name, str) and name else None)
+        if isinstance(name, str) and name.startswith(PLUGIN_PREFIX):     # plugin install: only our own prefix, never another plugin's
+            name = name[len(PLUGIN_PREFIX):]
+        return "agent", (name if isinstance(name, str) and name and ":" not in name else None)
     return "ceo", None
 
 
@@ -342,7 +347,34 @@ def _push_targets(seg, cwd):
     if not refs:
         b = _current_branch(seg, cwd)
         return [b] if b and b != "HEAD" else None
-    return [r.split(":")[-1].replace("refs/heads/", "").lstrip("+") for r in refs]
+    out = []
+    for r in refs:
+        t = r.split(":")[-1].replace("refs/heads/", "").lstrip("+")
+        if t in ("HEAD", "@", ""):
+            t = _current_branch(seg, cwd)
+            if not t or t == "HEAD":
+                return None
+        out.append(t)
+    return out
+
+
+def _is_tag_push(seg, cwd):
+    """A push that publishes tags is a release, whatever the push policy says."""
+    if re.search(r"\s--(?:tags|follow-tags)\b|refs/tags/", seg):
+        return True
+    words = [w.strip("\"'") for w in seg.split()]
+    i = next((n for n, w in enumerate(words) if w.lower() == "push"), None)
+    refs = [w for w in words[i + 1:] if not w.startswith("-")][1:] if i is not None else []
+    m = re.search(r"\s-C\s+(\"[^\"]+\"|'[^']+'|\S+)", seg)
+    d = os.path.join(cwd or os.getcwd(), m.group(1).strip("\"'")) if m else (cwd or os.getcwd())
+    for r in refs:
+        name = r.split(":")[-1].lstrip("+")
+        try:
+            if name and subprocess.run(["git", "-C", d, "show-ref", "--verify", "--quiet", "refs/tags/" + name], timeout=5).returncode == 0:
+                return True
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return False
 
 
 def _env_ok(seg, dep):
@@ -411,6 +443,8 @@ def _one(cat, seg, kind, role, ceo, mode, cwd, event):
             return "deny", "hard boundary %s: denied by policy; the owner runs it outside Claude if it is really needed" % label
         return _owner(kind, "hard boundary %s" % label)
     # an operation the CEO may authorize
+    if cat == "git_push" and mode == "independent" and _is_tag_push(seg, cwd):
+        cat, label = "release", "release (tag push)"
     if mode != "independent":
         return _owner(kind, "%s (Supervised CEO mode)" % label)
     if not ceo["autonomy"].get(OPERATIONS[cat], False):
@@ -551,6 +585,8 @@ def main(argv=None):
         print(err or "ok: " + a.file)
         return 1 if err else 0
     if a.cmd == "record":
+        if a.role == "owner":
+            raise SystemExit("owner decisions are not recorded with this command; the owner's own actions (set-mode) record themselves")
         pol, _, _ = load(cwd)
         ok, why = authorized(pol, a.role, a.action)
         rec = {"time": now(), "cwd": cwd, "mode": pol["ceo"]["mode"], "role": a.role, "action": a.action,
