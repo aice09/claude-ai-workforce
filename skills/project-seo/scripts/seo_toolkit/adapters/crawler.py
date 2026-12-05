@@ -104,10 +104,15 @@ class Crawler:
                 status, headers, html, chain = self._fetch(url)
             except Exception as e:     # one bad page must not end the crawl
                 pages.append({"url": url, "status": 0, "error": str(e)}); continue
-            ctype = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
-            page = parse_page(url, status, html if "html" in ctype or self.render else "", headers, chain)
-            pages.append(page)
-            for link in page["links"]:
+            if chain:     # audit the redirect here; the target is crawled under its own URL
+                pages.append({"url": url, "status": chain[0]["status"], "redirects": chain, "final_url": chain[-1]["to"]})
+                targets = [chain[-1]["to"]]
+            else:
+                ctype = {k.lower(): v for k, v in headers.items()}.get("content-type", "")
+                page = parse_page(url, status, html if "html" in ctype or self.render else "", headers, chain)
+                pages.append(page)
+                targets = page["links"]
+            for link in targets:
                 if urllib.parse.urlsplit(link).netloc == base.netloc and link not in seen:
                     seen.add(link); queue.append(link)
             time.sleep(self.delay)

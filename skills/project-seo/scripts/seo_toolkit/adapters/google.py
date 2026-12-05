@@ -9,7 +9,7 @@ Credentials (never printed or stored):
 import os, urllib.parse
 
 from ..domain import MEASURED, UNAVAILABLE, Finding, Metric
-from ..ports import NotConfigured
+from ..ports import NotConfigured, SourceError
 from . import http
 
 SCOPES = {"gsc": "https://www.googleapis.com/auth/webmasters.readonly",
@@ -23,12 +23,16 @@ def access_token(scope):
     if not path:
         raise NotConfigured("set SEO_GOOGLE_ACCESS_TOKEN or GOOGLE_APPLICATION_CREDENTIALS")
     try:
-        from google.oauth2 import service_account
+        from google.auth.exceptions import GoogleAuthError
         from google.auth.transport.requests import Request
+        from google.oauth2 import service_account
     except ImportError:
         raise NotConfigured("GOOGLE_APPLICATION_CREDENTIALS needs: pip install google-auth requests")
-    creds = service_account.Credentials.from_service_account_file(path, scopes=[scope])
-    creds.refresh(Request())
+    try:
+        creds = service_account.Credentials.from_service_account_file(path, scopes=[scope])
+        creds.refresh(Request())
+    except (ValueError, OSError, GoogleAuthError) as e:     # e.g. a gcloud user-credentials file, not a service account
+        raise SourceError("GOOGLE_APPLICATION_CREDENTIALS is not a usable service-account file: %s" % type(e).__name__)
     return creds.token
 
 

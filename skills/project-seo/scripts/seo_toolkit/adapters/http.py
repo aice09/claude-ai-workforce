@@ -53,4 +53,7 @@ def json_call(url, body=None, token=None, method=None, **kw):
     status, _, raw, _ = request(url, data=data, headers=headers, method=method, **kw)
     if not 200 <= status < 300:
         raise SourceError("%s answered HTTP %d: %s" % (url.split("?")[0], status, raw[:300].decode("utf-8", "replace")))
-    return json.loads(raw or b"{}")
+    try:
+        return json.loads(raw or b"{}")
+    except ValueError:
+        raise SourceError("%s answered HTTP %d with a body that is not JSON" % (url.split("?")[0], status))

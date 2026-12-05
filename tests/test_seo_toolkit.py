@@ -97,6 +97,11 @@ class Sources(unittest.TestCase):
         self.assertEqual([(m.name, m.value) for m in metrics], [("total sessions", 900), ("total keyEvents", 30)])
         self.assertEqual(rows, [{"sessionDefaultChannelGroup": "Organic Search", "sessions": 300, "keyEvents": 12.5}])
 
+    def test_non_json_answer_is_a_source_error(self):
+        with mock.patch.object(google.http, "request", lambda *a, **k: (200, {}, b"<html>", [])):
+            with self.assertRaises(SourceError):
+                google.http.json_call("https://example.org/api?key=k")
+
     def test_semrush_csv_is_parsed_and_errors_raise(self):
         rows = thirdparty.parse_semrush_csv("Keyword;Position;Search Volume\nseo agent;4;880\n")
         self.assertEqual(rows, [{"Keyword": "seo agent", "Position": "4", "Search Volume": "880"}])
@@ -156,6 +161,9 @@ class Crawl(unittest.TestCase):
                              ("h1-multiple", "/a"), ("img-alt", "/a"), ("description-missing", "/a"), ("title-duplicate", "/")]:
                 self.assertIn(expected, rules)
             self.assertNotIn("sitemap-missing", {r for r, _ in rules})
+            self.assertEqual({r for r, u in rules if u == "/old"}, {"redirect-chain"})     # the target is not audited twice
+            dup = next(f for f in env["findings"] if f["rule"] == "title-duplicate")
+            self.assertEqual(dup["message"], "2 pages share the same title")
             self.assertIn(self.root + "/private/x", env["data"]["blocked_by_robots"])
             self.assertTrue(all(m["provenance"] == "measured" for m in env["metrics"]))
 
