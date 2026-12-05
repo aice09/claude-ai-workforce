@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [2.1.1] - 2026-12-06
+
+### Changed
+
+- The advisor is optional: the CEO consults it when a second opinion helps, not as a required step before boundary actions or owner questions.
+
 ## [2.1.0] - 2026-12-05
 
 ### Added
