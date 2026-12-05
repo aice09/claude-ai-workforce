@@ -97,7 +97,15 @@ Optional packages, only for what you use: `playwright` for `crawl --render` (the
 
 ### Credentials
 
-Set them as environment variables in the shell that runs Claude Code. The toolkit reads them and never prints or stores them.
+Put them in a private credentials file, which the toolkit reads on every run, so no shell profile has to change and every terminal and Claude Code session sees them: `~/.config/lazy-carl/seo.env` (on Windows `%USERPROFILE%\.config\lazy-carl\seo.env`), or the path in `SEO_ENV_FILE`. One `KEY=value` per line; only the variables below are read, and a variable already set in the environment wins. The toolkit never prints or stores the values, and `seo.py status` shows whether the file was found.
+
+```bash
+mkdir -p ~/.config/lazy-carl
+read -rsp "PageSpeed API key: " k && echo
+(umask 077; printf 'PAGESPEED_API_KEY=%s\n' "$k" > ~/.config/lazy-carl/seo.env); unset k
+```
+
+Restrict each Google API key to the one API it is for (Google Cloud console, Credentials, API restrictions).
 
 | Variable | For |
 |---|---|

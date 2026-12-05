@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [1.7.1] - 2026-12-05
+
+### Added
+
+- SEO toolkit reads credentials from a private file (`~/.config/lazy-carl/seo.env`, or `SEO_ENV_FILE`), so no shell profile has to change; environment variables still win. `seo.py status` shows whether the file exists.
+
 ## [1.7.0] - 2026-12-05
 
 ### Added
