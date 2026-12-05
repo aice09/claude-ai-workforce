@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format follows Keep a
 
 ### Changed
 
+- Project lifecycle, executive roles and the release template now say which hard boundaries the owner can hand to the CEO.
 - The advisor is optional: the CEO consults it when a second opinion helps, not as a required step before boundary actions or owner questions.
 
 ## [2.1.0] - 2026-12-05
