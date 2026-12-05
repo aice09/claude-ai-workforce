@@ -54,7 +54,7 @@ class Domain(unittest.TestCase):
 
 class Sources(unittest.TestCase):
     def test_missing_credentials_are_unavailable_not_numbers(self):
-        with mock.patch.dict(os.environ, NO_CREDS), tempfile.TemporaryDirectory() as d:
+        with mock.patch.dict(os.environ, dict(NO_CREDS, SEO_ENV_FILE="no-such-file")), tempfile.TemporaryDirectory() as d:
             for argv in (["gsc", "sc-domain:example.org", "--start", "2026-11-01", "--end", "2026-11-30"],
                          ["ga4", "123", "--start", "2026-11-01", "--end", "2026-11-30"], ["semrush", "example.org"], ["ahrefs", "example.org"]):
                 rc, out = run("--store", d, *argv)
@@ -63,6 +63,16 @@ class Sources(unittest.TestCase):
             self.assertEqual(len(FileStore(d).history()), 4)
             with open(os.path.join(d, ".gitignore"), encoding="utf-8") as f:
                 self.assertIn("reports/", f.read())
+
+    def test_credentials_file_fills_only_known_unset_keys(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, dict(NO_CREDS, AHREFS_API_KEY="from-env")):
+            p = os.path.join(d, "seo.env")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write("# comment\nexport SEMRUSH_API_KEY='abc'\nAHREFS_API_KEY=from-file\nPATH=/evil\n")
+            path_before = os.environ["PATH"]
+            cli.load_credentials(p)
+            self.assertEqual((os.environ["SEMRUSH_API_KEY"], os.environ["AHREFS_API_KEY"], os.environ["PATH"]),
+                             ("abc", "from-env", path_before))
 
     def test_pagespeed_separates_field_and_lab_data(self):
         resp = {"loadingExperience": {"metrics": {

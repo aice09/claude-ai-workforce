@@ -34,6 +34,24 @@ def run_source(command, target, fn):
         return envelope(command, target, "error", errors=[str(e)])
 
 
+KEYS = {"PAGESPEED_API_KEY", "SEO_GOOGLE_ACCESS_TOKEN", "GOOGLE_APPLICATION_CREDENTIALS", "SEMRUSH_API_KEY", "AHREFS_API_KEY"}
+
+
+def credentials_file():
+    return os.environ.get("SEO_ENV_FILE") or os.path.join(os.path.expanduser("~"), ".config", "lazy-carl", "seo.env")
+
+
+def load_credentials(path):
+    """Reads KEY=value lines for the known keys; variables already set in the environment win."""
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            k, _, v = line.strip().removeprefix("export ").partition("=")
+            if k.strip() in KEYS and v.strip() and not os.environ.get(k.strip()):
+                os.environ[k.strip()] = v.strip().strip("'\"")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="seo.py", description=__doc__)
     ap.add_argument("--store", default=".seo", help="directory for reports, history and backlog (default .seo)")
@@ -74,12 +92,14 @@ def main(argv=None):
     x = bs.add_parser("set"); x.add_argument("id", type=int); x.add_argument("status", choices=STATUSES)
     x.add_argument("--approved-by", default="", help="who approved; required to move an item that needs approval")
     a = ap.parse_args(argv)
+    load_credentials(credentials_file())
     logging.basicConfig(level=logging.INFO if a.verbose else logging.WARNING, stream=sys.stderr,
                         format="%(levelname)s %(name)s: %(message)s")
     store = FileStore(a.store)
 
     if a.cmd == "status":
-        return _print({s: {"configured": _configured(s), "needs": n} for s, n in SOURCES.items()})
+        out = {s: {"configured": _configured(s), "needs": n} for s, n in SOURCES.items()}
+        return _print(dict(out, credentials_file={"path": credentials_file(), "exists": os.path.isfile(credentials_file())}))
     if a.cmd == "history":
         return _print(store.history(a.limit))
     if a.cmd == "backlog":
