@@ -7,7 +7,7 @@
 
 Documentation: https://aice09.github.io/lazy-carl/
 
-A version-controlled Claude Code configuration: 110 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, nine `project-*` skills and an `environment-check` startup skill.
+A version-controlled Claude Code configuration: 110 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, ten `project-*` skills and an `environment-check` startup skill. It includes an SEO specialist with a Python toolkit for real search data (`/project-seo`).
 
 This repository is the source of truth. `~/.claude` is where an approved version is installed.
 

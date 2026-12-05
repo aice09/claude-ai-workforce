@@ -133,7 +133,7 @@ Added 2026-12-05 from the upstream catalog and curated (**I**). Use one when the
 | `powershell-5-1-expert` | platform | Writes Windows PowerShell 5.1 scripts for Windows administration with RSAT modules: AD, DNS, DHCP and GPO | `windows-infra-admin` |
 | `powershell-7-expert` | platform | Writes cross-platform PowerShell 7 automation: modules, .NET interop, idempotent scripts, Azure and CI/CD use | `devops-engineer` |
 | `prompt-engineer` | ai-data | Designs, tests and optimizes prompts for LLM applications: structure, examples, evaluation and cost | `model-evaluation-specialist` |
-| `seo-specialist` | specialized | Audits and improves search visibility: technical SEO, structured data, metadata, content and Core Web Vitals | `frontend-developer` |
+| `seo-specialist` | specialized | SEO strategy from real data: technical audits, keywords and intent, content, competitors, backlinks and analytics, with a prioritized, approval-gated backlog ([SEO specialist](seo.md)) | `frontend-developer` |
 | `spring-boot-engineer` | engineering | Implements Spring Boot 3 services: REST and reactive APIs, data access, security, configuration and tests | `backend-developer` |
 | `swift-expert` | engineering | Implements Swift for iOS, macOS and server: structured concurrency, SwiftUI, protocol-oriented design and tests | `mobile-developer` |
 | `ux-researcher` | management | Plans and synthesizes user research: interviews, usability tests, surveys and behaviour analysis, into actionable findings | `ux-designer` |

@@ -49,6 +49,7 @@ nav:
       - Agent matrix: workforce/agent-matrix.md
       - Orchestration playbook: workforce/orchestration.md
       - ServiceNow department: workforce/servicenow.md
+      - SEO specialist: workforce/seo.md
       - Source attribution: workforce/source-attribution.md
   - Models:
       - Model selection: models/model-selection.md

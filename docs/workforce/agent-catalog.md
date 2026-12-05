@@ -148,7 +148,7 @@ Generated from `agents/` by `scripts/workforce.py catalog`. Do not edit by hand.
 | `github-issue-triage` | `haiku` | `Read, Grep, Glob, Bash` | Classifies GitHub issues, checks likely duplicates, recommends existing labels, priority, missing details, and responsible agent roles. |
 | `github-operations-manager` | `sonnet` | `Read, Grep, Glob, Bash` | Audits and manages GitHub repository governance, settings, rulesets, Actions policy, templates, and access controls. |
 | `payment-integration` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Integrates payment gateways: checkout and subscription flows, webhooks, idempotency, reconciliation and PCI scope reduction. |
-| `seo-specialist` | `haiku` | `Read, Grep, Glob, WebSearch, WebFetch` | Audits and improves search visibility: technical SEO, structured data, metadata, content and Core Web Vitals. |
+| `seo-specialist` | `haiku` | `Read, Grep, Glob, Bash, Write, WebSearch, WebFetch` | SEO strategist: technical audits, keywords, content, competitors, backlinks and analytics from real data, with a prioritized, approval-gated backlog. |
 | `unity-gameplay-engineer` | `sonnet` | `Read, Grep, Glob, Edit, Write, Bash` | Implements Unity gameplay systems, components, scenes, input, physics, UI integration, and automated tests. |
 
 ## specialized/servicenow
