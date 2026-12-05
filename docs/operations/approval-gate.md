@@ -17,7 +17,7 @@ What the gate does depends on the [CEO Mode](ceo-mode.md). With no policy file t
 | Any other subagent or teammate | Denied. The worker is told to report back, so the request reaches you through the main session | Denied |
 | A non-interactive run (`claude -p`), `bypassPermissions` or `dontAsk` | Denied: there is nobody to ask | Denied, unless authorized as above |
 
-Hard boundaries (destroying data or infrastructure, credentials, access, security controls, spending, force-push, and changes to the CEO policy, the gate or `settings.json`) need the owner in both modes. Showing credentials (`kubectl get secret -o yaml`, `gh auth token`, `cat .env`) is denied by default. The gate never returns `allow`: Claude Code's deny and ask rules always still apply.
+Hard boundaries (destroying data or infrastructure, credentials, access, security controls, spending, force-push, and changes to the CEO policy, the gate or `settings.json`) need the owner in both modes, except data deletion, infrastructure destruction and force pushes to non-protected branches when the owner hands them to the CEO in their own policy file ([CEO Mode](ceo-mode.md#handing-more-to-the-ceo)). Showing credentials (`kubectl get secret -o yaml`, `gh auth token`, `cat .env`) is denied by default. The gate never returns `allow`: Claude Code's deny and ask rules always still apply.
 
 Commands it gates:
 

@@ -2,6 +2,23 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [2.1.0] - 2026-12-05
+
+### Added
+
+- The owner can hand `production_data_deletion`, `infrastructure_destruction` and `force_push` to the CEO by setting them to `ceo` in the user policy file. In Independent mode the main session decides them; workers are still denied, a project file cannot grant it, and force pushes to `main`, `master`, `production` and `release/*` stay with the owner.
+- `"*"` in `deployment.authorized_environments` authorizes every environment, production included.
+- Advisor rule in every skill's CEO rules: consult the advisor before any CEO-decided boundary action (ask the owner when no advisor is available), and before escalating a question to the owner.
+
+### Changed
+
+- New hard boundary `irreversible_wipe`, always the owner's: `rm -rf /` or `~`, home or drive `Remove-Item -Recurse`, backup pruning and deletion, `zfs destroy`, `lvremove`, `wsl --unregister`, recursive S3 removal. These were part of `production_data_deletion`.
+- The gate test in `test_workforce.py` no longer reads the real user policy.
+
+### Migration
+
+- A policy that set `production_data_deletion` to `deny` no longer denies `rm -rf ~` or backup pruning; set `irreversible_wipe` to `deny` as well to keep that.
+
 ## [2.0.0] - 2026-12-05
 
 ### Added

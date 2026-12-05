@@ -130,6 +130,36 @@ class Independent(Isolated):
             self.assertEqual(d(cmd, INDEPENDENT), "ask", cmd)
             self.assertEqual(d(cmd, INDEPENDENT, agent="sre-engineer"), "deny", cmd)
 
+    def test_owner_can_hand_some_boundaries_to_the_ceo(self):
+        pol = policy("independent", boundaries={"production_data_deletion": "ceo", "infrastructure_destruction": "ceo", "force_push": "ceo"})
+        for cmd in ("psql -c 'DROP TABLE tmp'", "docker volume prune", "helm uninstall shop", "terraform destroy",
+                    "git push --force origin feat/x", "git push origin :feat/old"):
+            self.assertEqual(d(cmd, pol), "delegated", cmd)
+            self.assertEqual(d(cmd, pol, agent="sre-engineer"), "deny", cmd)     # workers never get it
+            self.assertEqual(d(cmd, dict(pol, ceo=dict(pol["ceo"], mode="supervised"))), "ask", cmd)
+        unprotected = policy("independent", boundaries={"force_push": "ceo"}, git={"protected_branches": []})
+        for cmd in ("git push --force origin main", "git push -f origin release/2.0", "git push --force --all"):
+            self.assertEqual(d(cmd, unprotected), "ask", cmd)                        # default protected branches stay the owner's
+        for cmd in ("rm -rf ~", "rm -rf /", "restic forget --prune", "rclone purge remote:b", "wsl --unregister Ubuntu",
+                    "gh secret set TOKEN", "gh repo edit --visibility public"):
+            self.assertEqual(d(cmd, pol), "ask", cmd)                                # irreversible wipes and credentials stay
+        self.assertEqual(P.validate({"ceo": {"boundaries": {"credential_change": "ceo"}}})[0][:16], "boundary credent")
+        self.assertEqual(P.validate({"ceo": {"boundaries": {"irreversible_wipe": "ceo"}}})[0][:16], "boundary irrever")
+        self.assertEqual(P.validate({"ceo": {"boundaries": {"force_push": "ceo"}}}), [])
+
+    def test_project_file_cannot_hand_boundaries_to_the_ceo(self):
+        self.write_policy(P.project_policy_path(self.proj), {"ceo": {"mode": "independent", "boundaries": {"force_push": "ceo"}}})
+        self.assertEqual(P.load(self.proj)[0]["ceo"]["boundaries"]["force_push"], "owner_approval")
+        self.write_policy(P.user_policy_path(), {"ceo": {"boundaries": {"force_push": "ceo"}}})
+        self.assertEqual(P.load(self.proj)[0]["ceo"]["boundaries"]["force_push"], "ceo")
+        self.write_policy(P.project_policy_path(self.proj), {"ceo": {"boundaries": {"force_push": "owner_approval"}}})
+        self.assertEqual(P.load(self.proj)[0]["ceo"]["boundaries"]["force_push"], "owner_approval")     # but can take it back
+
+    def test_wildcard_environment_authorizes_every_deployment(self):
+        pol = policy("independent", autonomy={"authorized_deployment": True}, deployment={"authorized_environments": ["*"]})
+        for cmd in ("helm upgrade app ./c", "kubectl apply -f k8s/", "argocd app sync shop-prod", "vercel --prod"):
+            self.assertEqual(d(cmd, pol), "delegated", cmd)
+
     def test_credential_disclosure_is_denied_by_default(self):
         for cmd in ("kubectl get secret db -o yaml", "gh auth token", "cat .env", "printenv", "Get-Content .\\.env", "kubectl config view --raw"):
             self.assertEqual(d(cmd, INDEPENDENT), "deny", cmd)
