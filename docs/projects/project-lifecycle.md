@@ -48,7 +48,7 @@ The CEO proposes a tier at intake; the owner can change it.
 
 ## 3. Owner's authority and approval gates
 
-This section is **Supervised CEO Mode**, the default. In Independent CEO Mode the CEO decides Gates 1 and 2, and Gates 3 and 4 where its policy authorizes the release or the environment, recording each decision; the hard boundaries below (destructive operations, credential and permission changes, external spending, and anything outside the policy) stay with the owner. See CEO Mode in the operations documentation (`ceo-mode.md`).
+This section is **Supervised CEO Mode**, the default. In Independent CEO Mode the CEO decides Gates 1 and 2, and Gates 3 and 4 where its policy authorizes the release or the environment, recording each decision; the hard boundaries below (destructive operations, credential and permission changes, external spending, and anything outside the policy) stay with the owner, except data deletion, infrastructure destruction and force pushes to non-protected branches when the owner hands them to the CEO in their own policy file. Backup and home-folder wipes and force pushes to `main`, `master`, `production` or `release/*` always stay with the owner. See CEO Mode in the operations documentation (`ceo-mode.md`).
 
 The owner is the human project owner. The CEO coordinates the workforce and does not replace the owner's authority. An agent saying "approved" is never the owner's approval.
 

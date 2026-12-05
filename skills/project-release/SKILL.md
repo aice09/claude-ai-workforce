@@ -47,7 +47,7 @@ Reporting: do not ask permission for routine actions. Supervised: report what wa
 5. **Gate 3 — owner approves the release.** Only then: tag, publish, create the release.
 6. **Gate 4 — owner approves the production deployment.** Each deployment separately. After deployment: validate health and alerts, then record the release in `docs/project-management/milestones.md`.
 
-In **Independent CEO mode**, Gate 3 is the CEO's decision when the policy authorizes releases (`authorized_release`), and Gate 4 when it authorizes deployment to the named environment; record each with `lazy_carl_policy.py record`. Otherwise, and for every hard boundary, the owner decides as above.
+In **Independent CEO mode**, Gate 3 is the CEO's decision when the policy authorizes releases (`authorized_release`), and Gate 4 when it authorizes deployment to the named environment; record each with `lazy_carl_policy.py record`. Otherwise, and for every hard boundary the owner has not handed to the CEO in their own policy file, the owner decides as above.
 
 ## What to return
 
