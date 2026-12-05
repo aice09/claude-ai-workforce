@@ -61,6 +61,8 @@ class Sources(unittest.TestCase):
                 env = json.loads(out)
                 self.assertEqual((rc, env["status"], env["metrics"]), (0, "unavailable", []), argv)
             self.assertEqual(len(FileStore(d).history()), 4)
+            with open(os.path.join(d, ".gitignore"), encoding="utf-8") as f:
+                self.assertIn("reports/", f.read())
 
     def test_pagespeed_separates_field_and_lab_data(self):
         resp = {"loadingExperience": {"metrics": {

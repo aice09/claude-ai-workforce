@@ -5,6 +5,8 @@
     .seo/backlog.json                         the prioritized SEO backlog
 
 Plain JSON, so it diffs in git and any agent or tool can read it. Holds no credentials.
+Reports and history can hold private analytics, so a `.seo/.gitignore` keeps them out of git
+by default; the backlog is committed. Edit that file to change it per project.
 """
 import datetime, json, os
 from dataclasses import asdict
@@ -21,6 +23,10 @@ class FileStore:
 
     def _write(self, path, text):
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        ignore = self._path(".gitignore")
+        if not os.path.exists(ignore):
+            with open(ignore, "w", encoding="utf-8", newline="\n") as f:
+                f.write("# private analytics stay out of git; the backlog is committed\nreports/\nhistory.jsonl\n")
         tmp = path + ".tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)

@@ -134,7 +134,7 @@ In the project the agent works on, not in this repository:
 .seo/backlog.json                         the prioritized SEO backlog
 ```
 
-Decide per project whether `.seo/` is committed. Search Console and GA4 reports are private business data: keep them out of public repositories.
+The toolkit writes `.seo/.gitignore` on first use: reports and history (which can hold private Search Console and GA4 data) stay out of git, and the backlog is committed so the team can see the work. Edit that file to change it for a project.
 
 ## Reliability
 

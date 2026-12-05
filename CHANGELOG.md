@@ -7,7 +7,7 @@ All notable changes to this project are recorded here. The format follows Keep a
 ### Added
 
 - `/project-seo` skill: runs an SEO engagement with `seo-specialist` through an eleven-step flow, from intake to monitoring, with the owner approving each backlog item that changes a site or publishes content.
-- SEO toolkit in `skills/project-seo/scripts/` (Python, ports and adapters): a robots-aware crawler with technical audit (BeautifulSoup, optional Playwright rendering), PageSpeed Insights, Search Console, GA4, Semrush and Ahrefs adapters, JSON reports, execution history and a prioritized backlog stored in the target project's `.seo/`. Every metric is labelled measured, estimate or unavailable. HTTP calls retry with backoff.
+- SEO toolkit in `skills/project-seo/scripts/` (Python, ports and adapters): a robots-aware crawler with technical audit (BeautifulSoup, optional Playwright rendering), PageSpeed Insights, Search Console, GA4, Semrush and Ahrefs adapters, JSON reports, execution history and a prioritized backlog stored in the target project's `.seo/`; a generated `.seo/.gitignore` keeps reports and history (private analytics) out of git and commits the backlog. Every metric is labelled measured, estimate or unavailable. HTTP calls retry with backoff.
 - SEO specialist documentation page (`docs/workforce/seo.md`), installed as `workforce-docs/SEO.md`.
 - Tests for the toolkit, including a crawl against a local server; CI installs `beautifulsoup4` for them.
 

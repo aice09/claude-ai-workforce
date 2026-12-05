@@ -67,7 +67,7 @@ A source without credentials returns `"status": "unavailable"`; say so and conti
 - **White-hat only:** no link buying or schemes, private blog networks, cloaking, doorway pages, hidden text, keyword stuffing, scraped or mass auto-generated content, fake reviews, or negative SEO. Follow the search engines' published spam policies.
 - **Approval:** publishing content, changing a production website, submitting sitemaps or removal requests, outreach to third parties and anything that spends money need the owner's explicit approval for that item. An agent's approval is not the owner's.
 - **Crawl politely:** respect robots.txt, keep the default delay, crawl only sites the owner named, and never run load tests.
-- **Credentials:** read keys only from environment variables; never print, log or store them, and never commit `.seo/` reports containing private analytics to a public repository without the owner's agreement.
+- **Credentials:** read keys only from environment variables; never print, log or store them, and keep the `.seo/.gitignore` the toolkit writes: reports and history stay out of git, the backlog is committed.
 - **Keep the backlog current:** every recommendation becomes a backlog item; update status as work moves; record measured results on done items.
 - Follow the owner's architecture standards where they apply: Hexagonal Architecture, DDD where the domain justifies it, SOLID. Add no abstraction without a present need.
 - Separate what you verified from what you assume, and state what you did not check.
