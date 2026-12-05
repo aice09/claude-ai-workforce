@@ -18,4 +18,6 @@
 | Specialized Engineering | none (direct to CEO) | `game-designer`, `game-systems-engineer`, `game-tools-engineer`, `unity-gameplay-engineer`, `github-operations-manager`, `github-issue-triage` | Game development; GitHub governance | CTO |
 | Product and Delivery | `product-manager` / `project-manager` | `business-analyst`, `requirements-analyst`, `researcher`, `release-manager`, `github-project-manager` | Requirements, plan, release coordination | CPO / COO |
 
+In Independent [CEO Mode](../operations/ceo-mode.md) a lead may also approve operations its delegation grants (for example `sre-engineer` deploys to an authorized environment, `release-manager` releases), recorded under its own name; a specialist approves nothing gated.
+
 Escalation path for any specialist: department lead → the executive for that department → CEO → owner. A lead resolves technical questions in its field; an executive resolves conflicts between departments; the owner resolves anything in section 3.

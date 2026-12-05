@@ -1,6 +1,6 @@
 # Local path under ~/.claude <TAB> repository source(s), comma-separated. Several sources are joined in order.
 # Agents, skills, commands, templates and rules are installed by convention and are not listed here.
-workforce/operating-system.md	docs/workforce/organizational-structure.md,docs/workforce/executive-roles.md,docs/workforce/management-roles.md,docs/workforce/engineering-teams.md,docs/projects/project-lifecycle.md
+workforce/operating-system.md	docs/workforce/organizational-structure.md,docs/workforce/executive-roles.md,docs/workforce/management-roles.md,docs/workforce/engineering-teams.md,docs/projects/project-lifecycle.md,docs/operations/ceo-mode.md
 workforce/orchestration.md	docs/operations/subagents-vs-teams.md,docs/operations/terminal-management.md
 workforce/model-selection.md	docs/models/model-selection.md
 workforce/walkthrough.md	docs/projects/project-initialization.md

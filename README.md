@@ -7,7 +7,7 @@
 
 Documentation: https://aice09.github.io/lazy-carl/
 
-A version-controlled Claude Code configuration: 110 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, ten `project-*` skills and an `environment-check` startup skill. It includes an SEO specialist with a Python toolkit for real search data (`/project-seo`).
+A version-controlled Claude Code configuration: 110 specialist agents organized into departments, a CEO role for the main session, a nine-phase project lifecycle with owner approval gates, project templates, ten `project-*` skills, an `environment-check` startup skill and `/ceo-mode`. It includes an SEO specialist with a Python toolkit for real search data (`/project-seo`).
 
 This repository is the source of truth. `~/.claude` is where an approved version is installed.
 
@@ -98,9 +98,30 @@ More prompts, with the model to choose for each and what the workers run on: [pr
 
 In an existing repository: `/project-status`, `/project-continue`, `/project-review`, `/project-security`, `/project-architecture`, `/project-deploy`, `/project-document`, `/project-release`.
 
+## CEO Mode
+
+The CEO works in one of two modes:
+
+- **Supervised** (the default): you approve the designated decisions, and every push, merge, release and deployment.
+- **Independent**: say "CEO, make this happen. Finish the project and deliver everything." The CEO decides implementation and architecture, runs the backlog to the end, and pushes, merges, releases and deploys as far as your policy allows. Department leads approve within their delegation. You get one completion report instead of a stream of questions.
+
+Hard boundaries stay yours in both modes: deleting data or infrastructure, credentials, access, security controls, spending and force-push.
+
+```bash
+./scripts/ceo-mode.sh status        # or /ceo-mode status in a session
+./scripts/ceo-mode.sh independent   # or "CEO, switch to Independent CEO mode"
+```
+
+The policy is `~/.claude/lazy-carl/ceo-policy.json` (example: [examples/ceo-policy.json](examples/ceo-policy.json)). See [CEO Mode](docs/operations/ceo-mode.md).
+
 ## Approval gate
 
-Pushing, tagging, merging, publishing, deploying and destroying are stopped by a hook, not only by instructions: the main session must get your approval at the permission prompt, and subagents and teammates are denied. The plugin switches it on; with the script install you merge [examples/hooks-settings.json](examples/hooks-settings.json) into your `settings.json`. See [approval gate](docs/operations/approval-gate.md).
+Pushing, tagging, merging, publishing, deploying and destroying are stopped by a hook, not only by instructions:
+
+- **Supervised:** the main session must get your approval at the permission prompt, and subagents and teammates are denied.
+- **Independent:** the gate lets through what the CEO policy authorizes for that caller, and leaves the decision to your own Claude Code permissions. It never grants anything itself.
+
+Every decision is logged to `~/.claude/lazy-carl/audit.jsonl`. The plugin switches the gate on; with the script install you merge [examples/hooks-settings.json](examples/hooks-settings.json) into your `settings.json`. See [approval gate](docs/operations/approval-gate.md).
 
 ## Subagents, Agent Teams or separate sessions
 
