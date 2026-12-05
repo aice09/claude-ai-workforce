@@ -2,6 +2,28 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and the project uses semantic versioning.
 
+## [2.0.0] - 2026-12-05
+
+### Added
+
+- **CEO Mode.** Two operating profiles for the CEO: **Supervised** (the default, the behavior so far) and **Independent** (the CEO decides implementation and architecture, runs the backlog to completion, and pushes, merges, releases and deploys within its policy, with one completion report at the end). Switch with `/ceo-mode`, natural language, or `scripts/ceo-mode.sh` / `.ps1`; a switch from inside Claude Code always goes to the owner's permission prompt.
+- Authority hierarchy (owner, CEO, department leads, specialists) with role-based delegation, a JSON policy (`~/.claude/lazy-carl/ceo-policy.json`, or per project) with schema validation and secure defaults, decision records (`lazy_carl_policy.py record`, checked against the real caller), approval history and an audit log of every gate decision with secrets redacted.
+- Hard boundaries enforced in both modes: production data deletion, infrastructure destruction, credential disclosure (denied by default) and change, access policy changes, disabling security controls, spending, force-push, and any change to the CEO policy, the gate or `settings.json`.
+- `hooks/lazy_carl_policy.py` (policy and decision logic, also the CEO Mode command line), installed next to the gate; `examples/ceo-policy.json`; the `ceo-mode` skill; CEO Mode documentation; 29 tests.
+
+### Changed
+
+- The approval gate uses the CEO policy. In Independent mode it steps aside for authorized operations, so Claude Code's own permission rules decide; it never returns `allow`.
+- Command parsing: chained commands are judged part by part, with the strictest result winning; matching is case-insensitive; `git.exe`, `&` invocation, Windows paths and `git --no-pager push` style options are recognized.
+- Every skill's CEO rules, and the init, continue and release templates, describe both modes and the completion report.
+
+### Migration
+
+- **No policy file means Supervised.** Push, tag, merge, publish, deploy and destroy commands are gated exactly as in 1.x, and `LAZY_CARL_GATE=deny|off` keep their meaning.
+- **New in Supervised mode too:** the hard-boundary categories are gated (for example `DROP DATABASE`, `docker volume rm`, `gh secret set`, `--no-verify`), and credential-printing commands (`kubectl get secret -o yaml`, `gh auth token`, `cat .env`, bare `printenv`) are denied by default. Set `credential_disclosure` to `owner_approval` in your policy to be asked instead.
+- An `ask` is now a `deny` in `bypassPermissions` and `dontAsk` modes, where nobody can answer.
+- **Script install:** replace the lazy-carl `hooks` block in `settings.json` with the one in `examples/hooks-settings.json`. It adds `Edit|Write|MultiEdit|NotebookEdit` to the matcher (protecting the policy files) and a `PostToolUse` audit entry. The old block keeps working for shell commands. The plugin needs nothing.
+
 ## [1.7.1] - 2026-12-05
 
 ### Added

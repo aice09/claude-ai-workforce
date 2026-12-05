@@ -21,7 +21,7 @@ Use read-only subagents for broad inspection when the repository is large (`rese
 
 ## Decide
 
-- Place the project in a lifecycle phase and say which gates the owner has already passed (look for a gate record; if none, ask instead of assuming).
+- Place the project in a lifecycle phase and say which gates the owner has already passed (look for a gate record; if none, ask instead of assuming). In Independent CEO mode, gate and decision records are in `lazy_carl_policy.py history --decisions`; continue the backlog without asking.
 - List: work in progress, blockers, risks, documentation drift, and the top candidate next items with a recommendation.
 - If the focus was given, check that it fits the current phase and say so if it does not.
 - Other sessions or people may be working here: do not edit files with uncommitted changes that are not yours, and follow the project's ownership rules.

@@ -65,6 +65,7 @@ nav:
       - WSL2 troubleshooting: operations/wsl2-troubleshooting.md
       - Developer workstation cleanup: operations/developer-workstation-cleanup.md
       - Synchronization: operations/synchronization.md
+      - CEO Mode: operations/ceo-mode.md
       - Approval gate: operations/approval-gate.md
       - Security: operations/security.md
   - Architecture:

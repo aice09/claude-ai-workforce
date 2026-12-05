@@ -27,7 +27,7 @@ TOOLS = {"Read", "Grep", "Glob", "Edit", "Write", "Bash", "WebSearch", "WebFetch
 AGENT_FIELDS = {"name", "description", "model", "tools", "color"}
 SKILL_FIELDS = {"name", "description", "argument-hint", "disable-model-invocation", "user-invocable", "allowed-tools"}
 # Directories and files of the local install that backup/restore cover. Never credentials.
-MANAGED = ["agents", "skills", "commands", "templates", "hooks", "workforce", "workforce-docs", "rules", "CLAUDE.md", "settings.json"]
+MANAGED = ["agents", "skills", "commands", "templates", "hooks", "workforce", "workforce-docs", "rules", "lazy-carl", "CLAUDE.md", "settings.json"]
 NEVER = (".credentials", "credentials", ".env", "projects", "sessions", "history.jsonl", "plugins", "mcp")
 FORBIDDEN = [
     ("private IPv4 address", re.compile(r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b")),
@@ -115,7 +115,8 @@ def plan():
             rel = os.path.relpath(p, REPO).replace(os.sep, "/")
             if os.path.basename(p) != "README.md" or top == "templates":
                 add(rel, [rel])
-    add("hooks/approval-gate.py", ["hooks/approval-gate.py"])     # hooks.json is the plugin's wiring; settings are never written
+    add("hooks/approval-gate.py", ["hooks/approval-gate.py"])
+    add("hooks/lazy_carl_policy.py", ["hooks/lazy_carl_policy.py"])     # CEO Mode policy, imported by the gate     # hooks.json is the plugin's wiring; settings are never written
     for dest, srcs in install_map():
         add(dest, srcs)
     return out
@@ -241,6 +242,13 @@ def validate():
                 errs.append("install target not allowed: %s" % dest)
     except (AssertionError, OSError, ValueError) as e:
         errs.append("install map: %s" % e)
+
+    try:
+        with open(os.path.join(REPO, "examples", "ceo-policy.json"), encoding="utf-8") as f:
+            for e in _policy_module().validate(json.load(f)):
+                errs.append("examples/ceo-policy.json: " + e)
+    except (OSError, ValueError) as e:
+        errs.append("examples/ceo-policy.json: %s" % e)
 
     if not re.fullmatch(r"\d+\.\d+\.\d+", version()):
         errs.append("VERSION is not MAJOR.MINOR.PATCH")
@@ -413,7 +421,7 @@ def cmd_install(a):
         os.makedirs(os.path.dirname(local(dest)), exist_ok=True)
         with open(local(dest), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        if dest.endswith((".sh", "approval-gate.py")):
+        if dest.endswith((".sh", "approval-gate.py", "lazy_carl_policy.py")):
             os.chmod(local(dest), 0o755)
         print("%-9s %s" % ("installed" if kind == "new" else "updated", dest))
     save_state(items, skipped)
@@ -428,10 +436,33 @@ def cmd_install(a):
     if not os.path.isfile(cm) or "CEO role" not in read(cm):
         print("\nYour CLAUDE.md is never edited by this tool. To activate the CEO role, add the text in\n  %s\nto %s" % (snippet, cm))
     sj = local("settings.json")
+    example = os.path.join(REPO, "examples", "hooks-settings.json")
     if not os.path.isfile(sj) or "approval-gate" not in read(sj):
         print("\nThe approval gate is installed but not switched on: your settings.json is never edited by this tool.\n"
-              "To switch it on, merge %s into %s" % (os.path.join(REPO, "examples", "hooks-settings.json"), sj))
+              "To switch it on, merge %s into %s" % (example, sj))
+    elif "PostToolUse" not in read(sj) or "Write" not in read(sj):
+        print("\nYour approval gate wiring predates CEO Mode (2.0.0): it does not guard Edit/Write of the policy files\n"
+              "or record executed commands. Replace the lazy-carl hooks block in %s with the one in %s" % (sj, example))
+    print("\n" + ceo_status_line())
     return 0
+
+
+def ceo_status_line():
+    """One line on the effective CEO mode, read with the policy module this repository ships."""
+    try:
+        pol = _policy_module().load(os.getcwd())
+        return "CEO mode: %s (change it with /ceo-mode or scripts/ceo-mode.sh)%s" % (
+            pol[0]["ceo"]["mode"].capitalize(), "".join("\nWARNING: " + w for w in pol[2]))
+    except Exception as e:      # status only; never fails an install
+        return "CEO mode: unknown (%s)" % e
+
+
+def _policy_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lazy_carl_policy", os.path.join(REPO, "hooks", "lazy_carl_policy.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def save_state(items, skipped):

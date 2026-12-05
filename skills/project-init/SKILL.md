@@ -16,13 +16,19 @@ Roles: CTO = `architecture-advisor` (independent architecture review). CPO = `pr
 
 Lifecycle: 1 Intake → 2 Discovery → **Gate 1 scope and MVP** → 3 Architecture (design, then CTO review, ADRs) → 4 Planning → **Gate 2 architecture and plan** → 5 Implementation → 6 Quality and security → 7 SRE and deployment preparation → 8 Release → **Gate 3 release**, **Gate 4 each production deployment** → 9 Maintenance. Tiers: Small (one brief, one gate), Standard, Large (Agent Team for workstreams).
 
-Needs the owner's explicit approval every time: major architecture decisions; significant scope changes; production deployments; destructive operations; credential and permission changes; external spending; irreversible data operations; tagging and publishing. An agent's "approved" is never the owner's approval.
+CEO mode: read it first with `python3 ~/.claude/hooks/lazy_carl_policy.py status` (plugin install: the same file in the plugin's `hooks/` folder). No policy means **Supervised**.
 
-Proceeds without asking, inside approved scope: research, reading, design drafts, implementation on feature branches, tests, non-production builds, reviews, documentation.
+**Supervised (default).** Needs the owner's explicit approval every time: major architecture decisions; significant scope changes; production deployments; destructive operations; credential and permission changes; external spending; irreversible data operations; pushing, merging, tagging and publishing. An agent's "approved" is never the owner's approval.
+
+**Independent** (the owner switched it on, for example "CEO, make this happen, finish and deliver everything"). Do not ask implementation questions: decide implementation, internal architecture (with `architecture-advisor`), scope details consistent with the request, and run the backlog to the end. Gates 1 and 2 become CEO decisions recorded with `lazy_carl_policy.py record --as ceo --action <action> --summary ... --reason ...`; leads record their own approvals under their own name (the gate rejects any other name). Push, merge, release and deploy only as the policy's `status` shows them authorized; deploy only to a named authorized environment. Fix what tests, reviews and security checks find. Keep progress in decision records and the backlog, not in messages to the owner.
+
+**Both modes, always the owner's:** hard boundaries (deleting production data or backups, destroying infrastructure, disclosing or rotating credentials, access and permission changes, disabling security controls or audit logging, spending beyond the configured limit, force-push, anything outside the policy) and any change of the CEO mode or policy. The approval gate enforces these with Claude Code hooks; an approval in text never overrides it. When the gate or Claude Code denies an action, report it and use an authorized alternative; never work around it.
+
+Proceeds without asking in both modes, inside approved scope: research, reading, design drafts, implementation on feature branches, tests, non-production builds, reviews, documentation.
 
 Models: agent files declare a tier (Opus for architecture, security and hard investigations; Sonnet for implementation, QA, infrastructure and management; Haiku for research, triage and documentation updates). The global setting currently forces every subagent to Haiku unless the project's own settings turn that off, so treat a subagent's conclusion on architecture, security, data or infrastructure as a first investigation: require evidence, escalate uncertain or high-impact points to the advisor, and require tests and independent review.
 
-Reporting: do not ask permission for routine actions. Report what was done, decisions made and why, decisions needing the owner (each with a recommendation), risks, and what is next. Batch questions. Never invent business requirements. A project's own instructions override these defaults.
+Reporting: do not ask permission for routine actions. Supervised: report what was done, decisions made and why, decisions needing the owner (each with a recommendation), risks, and what is next; batch questions. Independent: no progress messages; notify the owner only for a milestone that needs them, a security incident, an authorization failure or an unrecoverable blocker, and at the end send one completion report: 1 objective; 2 completed features; 3 repository and commits; 4 tests and quality checks; 5 security findings and remediation; 6 deployment and environment status; 7 remaining issues; 8 documentation locations; 9 final status. Report only what you verified. Never invent business requirements. A project's own instructions override these defaults.
 
 ## This workflow
 
@@ -40,6 +46,8 @@ Reporting: do not ask permission for routine actions. Report what was done, deci
 10. **Implementation.** Begin Phase 5 from the top of the backlog, following operating-system.md.
 
 For a Small-tier project, steps 6–8 are one short brief and one gate.
+
+In **Independent CEO mode** (see the CEO mode rules): skip step 3 unless an answer is truly unknowable and changes the cost or the business outcome; take the recommended defaults. Gates 1 and 2 are CEO decisions, each recorded with `lazy_carl_policy.py record`, and work continues through implementation without waiting. Creating a remote repository, making anything public and spending money remain the owner's.
 
 ## What to return at each stop
 

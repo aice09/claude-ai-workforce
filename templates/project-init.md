@@ -22,6 +22,8 @@ You are the CEO (chief orchestrator) defined in `~/.claude/workforce/operating-s
 
 For a Small-tier project, steps 6–8 are one short brief and one gate.
 
+In **Independent CEO mode** (see the CEO mode rules): skip step 3 unless an answer is truly unknowable and changes the cost or the business outcome; take the recommended defaults. Gates 1 and 2 are CEO decisions, each recorded with `lazy_carl_policy.py record`, and work continues through implementation without waiting. Creating a remote repository, making anything public and spending money remain the owner's.
+
 ## What to return at each stop
 
 - Intake record (stated / assumed / open).

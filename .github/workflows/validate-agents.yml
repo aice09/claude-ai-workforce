@@ -47,6 +47,7 @@ jobs:
           ./scripts/install.sh --dry-run
           ./scripts/install.sh
           ./scripts/status.sh
+          ./scripts/ceo-mode.sh status
 
   windows-install:
     runs-on: windows-latest
@@ -65,6 +66,7 @@ jobs:
           New-Item -ItemType Directory -Path $env:CLAUDE_CONFIG_DIR | Out-Null
           ./scripts/install.ps1
           ./scripts/status.ps1
+          ./scripts/ceo-mode.ps1 status
       - name: Validate and test on Windows
         run: |
           ./scripts/validate.ps1
@@ -77,3 +79,4 @@ jobs:
           $env:CLAUDE_CONFIG_DIR = Join-Path $env:RUNNER_TEMP "claude"
           ./scripts/install.ps1 --dry-run
           ./scripts/status.ps1
+          ./scripts/ceo-mode.ps1 status

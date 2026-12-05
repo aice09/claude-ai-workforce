@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "ceo": {
+    "mode": "independent",
+    "autonomy": {
+      "independent_decisions": true,
+      "delegate_approvals": true,
+      "automatic_backlog_execution": true,
+      "autonomous_testing": true,
+      "autonomous_security_remediation": true,
+      "authorized_git_push": true,
+      "authorized_merge": true,
+      "authorized_release": false,
+      "authorized_deployment": true
+    },
+    "notifications": {
+      "progress_updates": false,
+      "milestone_updates": true,
+      "completion_report": true,
+      "critical_blockers": true,
+      "security_incidents": true
+    },
+    "boundaries": {
+      "production_data_deletion": "owner_approval",
+      "infrastructure_destruction": "owner_approval",
+      "credential_disclosure": "deny",
+      "security_control_disabling": "owner_approval",
+      "financial_spending": "configured_limit"
+    },
+    "git": {"protected_branches": ["main", "master", "production", "release/*"]},
+    "deployment": {"authorized_environments": ["dev", "staging"], "production_markers": ["prod", "production", "live"]},
+    "spending_limit_usd": 0
+  }
+}
