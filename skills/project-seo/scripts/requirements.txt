@@ -1,0 +1,5 @@
+# Required for `crawl`
+beautifulsoup4>=4.12
+# Optional, install only what you use:
+#   playwright>=1.40          `crawl --render` (then: python -m playwright install chromium)
+#   google-auth>=2.20 requests>=2.31   Search Console and GA4 with a service-account file
