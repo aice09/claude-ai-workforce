@@ -30,7 +30,7 @@ DECISIONS = ("implementation_approach", "internal_architecture", "code_review", 
 BOUNDARIES = ("production_data_deletion", "infrastructure_destruction", "credential_disclosure", "credential_change",
               "security_control_disabling", "access_policy_change", "financial_spending", "force_push", "irreversible_wipe")
 # The only boundaries the owner may hand to the CEO ("ceo" in the user policy file): the main session decides after an
-# advisor review, workers are still denied. Force push to a default protected branch stays with the owner regardless.
+# its own judgment, workers are still denied. Force push to a default protected branch stays with the owner regardless.
 CEO_DECIDABLE = ("production_data_deletion", "infrastructure_destruction", "force_push")
 ALWAYS_PROTECTED = ("main", "master", "production", "release/*")
 
@@ -456,7 +456,7 @@ def _one(cat, seg, kind, role, ceo, mode, cwd, event):
                 prot = set(ALWAYS_PROTECTED) | set(ceo["git"]["protected_branches"])
                 if targets is None or any(fnmatch.fnmatch(t, p) for t in targets for p in prot):
                     return _owner(kind, "hard boundary force push to a protected or unknown branch")
-            return "delegated", "hard boundary %s handed to the CEO by the owner (advisor review first)" % label
+            return "delegated", "hard boundary %s handed to the CEO by the owner" % label
         return _owner(kind, "hard boundary %s" % label)
     # an operation the CEO may authorize
     if cat == "git_push" and mode == "independent" and _is_tag_push(seg, cwd):

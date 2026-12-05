@@ -62,7 +62,7 @@ python3 ~/.claude/hooks/lazy_carl_policy.py history --decisions
 
 ## Hard boundaries
 
-These need the owner in both modes. A policy can set each to `owner_approval` or `deny`. The owner's own policy file (not a project file) can also set `production_data_deletion`, `infrastructure_destruction` or `force_push` to `ceo`: in Independent mode the main session then decides them after an advisor review, and the gate steps aside. Workers are still denied, Supervised mode still asks the owner, and a force push to `main`, `master`, `production` or `release/*` stays with the owner whatever `git.protected_branches` says.
+These need the owner in both modes. A policy can set each to `owner_approval` or `deny`. The owner's own policy file (not a project file) can also set `production_data_deletion`, `infrastructure_destruction` or `force_push` to `ceo`: in Independent mode the main session then decides them, consulting the advisor when it needs a second opinion, and the gate steps aside. Workers are still denied, Supervised mode still asks the owner, and a force push to `main`, `master`, `production` or `release/*` stays with the owner whatever `git.protected_branches` says.
 
 | Boundary | Examples the gate recognizes | Default |
 |---|---|---|
@@ -203,4 +203,4 @@ An owner who wants Independent mode to ask about as little as the policy allows 
 }
 ```
 
-`"*"` authorizes every environment, production included. Repository rulesets on the Git host still apply to pushes and merges. Claude Code's own permission rules and auto-mode checks still decide each command once the gate steps aside, so they can still prompt. The advisor review before a boundary action is an instruction to the CEO; the gate cannot see whether it happened, so the audit log and the completion report are the trace.
+`"*"` authorizes every environment, production included. Repository rulesets on the Git host still apply to pushes and merges. Claude Code's own permission rules and auto-mode checks still decide each command once the gate steps aside, so they can still prompt. The CEO consults the advisor when it judges that useful; the audit log and the completion report are the trace.

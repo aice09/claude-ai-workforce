@@ -105,7 +105,7 @@ The CEO works in one of two modes:
 - **Supervised** (the default): you approve the designated decisions, and every push, merge, release and deployment.
 - **Independent**: say "CEO, make this happen. Finish the project and deliver everything." The CEO decides implementation and architecture, runs the backlog to the end, and pushes, merges, releases and deploys as far as your policy allows. Department leads approve within their delegation. You get one completion report instead of a stream of questions.
 
-Hard boundaries stay yours in both modes: deleting data or infrastructure, credentials, access, security controls, spending and force-push. In your own policy file you can hand data deletion, infrastructure destruction and force pushes to non-protected branches to the CEO, which then consults the advisor before acting; backup and home-folder wipes, credentials and force pushes to main stay yours (see [CEO Mode](docs/operations/ceo-mode.md#handing-more-to-the-ceo)).
+Hard boundaries stay yours in both modes: deleting data or infrastructure, credentials, access, security controls, spending and force-push. In your own policy file you can hand data deletion, infrastructure destruction and force pushes to non-protected branches to the CEO, which consults the advisor when it needs a second opinion; backup and home-folder wipes, credentials and force pushes to main stay yours (see [CEO Mode](docs/operations/ceo-mode.md#handing-more-to-the-ceo)).
 
 ```bash
 ./scripts/ceo-mode.sh status        # or /ceo-mode status in a session
