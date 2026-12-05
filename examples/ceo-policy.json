@@ -25,10 +25,28 @@
       "infrastructure_destruction": "owner_approval",
       "credential_disclosure": "deny",
       "security_control_disabling": "owner_approval",
-      "financial_spending": "configured_limit"
+      "financial_spending": "configured_limit",
+      "irreversible_wipe": "owner_approval"
     },
-    "git": {"protected_branches": ["main", "master", "production", "release/*"]},
-    "deployment": {"authorized_environments": ["dev", "staging"], "production_markers": ["prod", "production", "live"]},
+    "git": {
+      "protected_branches": [
+        "main",
+        "master",
+        "production",
+        "release/*"
+      ]
+    },
+    "deployment": {
+      "authorized_environments": [
+        "dev",
+        "staging"
+      ],
+      "production_markers": [
+        "prod",
+        "production",
+        "live"
+      ]
+    },
     "spending_limit_usd": 0
   }
 }

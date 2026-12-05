@@ -19,7 +19,7 @@ import argparse, copy, datetime, fnmatch, hashlib, json, os, re, subprocess, sys
 
 VERSION = 1
 MODES = ("supervised", "independent")
-OWNER, DENY = "owner_approval", "deny"
+OWNER, DENY, CEO = "owner_approval", "deny", "ceo"
 
 # Operations the CEO may authorize in Independent mode (each behind an autonomy flag and a delegation).
 OPERATIONS = {"git_push": "authorized_git_push", "git_merge": "authorized_merge",
@@ -28,7 +28,11 @@ OPERATIONS = {"git_push": "authorized_git_push", "git_merge": "authorized_merge"
 DECISIONS = ("implementation_approach", "internal_architecture", "code_review", "security_remediation", "backlog_priority")
 # Hard boundaries: never below owner approval, in either mode.
 BOUNDARIES = ("production_data_deletion", "infrastructure_destruction", "credential_disclosure", "credential_change",
-              "security_control_disabling", "access_policy_change", "financial_spending", "force_push")
+              "security_control_disabling", "access_policy_change", "financial_spending", "force_push", "irreversible_wipe")
+# The only boundaries the owner may hand to the CEO ("ceo" in the user policy file): the main session decides after an
+# advisor review, workers are still denied. Force push to a default protected branch stays with the owner regardless.
+CEO_DECIDABLE = ("production_data_deletion", "infrastructure_destruction", "force_push")
+ALWAYS_PROTECTED = ("main", "master", "production", "release/*")
 
 DEFAULTS = {
     "version": VERSION,
@@ -42,7 +46,8 @@ DEFAULTS = {
                           "critical_blockers": True, "security_incidents": True},
         "boundaries": {"production_data_deletion": OWNER, "infrastructure_destruction": OWNER,
                        "credential_disclosure": DENY, "credential_change": OWNER, "security_control_disabling": OWNER,
-                       "access_policy_change": OWNER, "financial_spending": OWNER, "force_push": OWNER},
+                       "access_policy_change": OWNER, "financial_spending": OWNER, "force_push": OWNER,
+                       "irreversible_wipe": OWNER},
         "git": {"protected_branches": ["main", "master", "production", "release/*"]},
         "deployment": {"authorized_environments": [], "production_markers": ["prod", "production", "live"]},
         "spending_limit_usd": 0,
@@ -124,8 +129,10 @@ def validate(doc):
         for k, x in b.items():
             if k not in BOUNDARIES:
                 errs.append("unknown boundary %r" % k)
-            elif x not in (OWNER, DENY, "configured_limit"):
-                errs.append("boundary %s must be owner_approval or deny (a hard boundary is never automatic)" % k)
+            elif x == CEO and k not in CEO_DECIDABLE:
+                errs.append("boundary %s cannot be handed to the CEO; only %s can" % (k, ", ".join(CEO_DECIDABLE)))
+            elif x not in (OWNER, DENY, CEO, "configured_limit"):
+                errs.append("boundary %s must be owner_approval, deny or ceo (a hard boundary is never automatic)" % k)
             elif x == "configured_limit" and k != "financial_spending":
                 errs.append("only financial_spending takes configured_limit")
     for sect, key in (("git", "protected_branches"), ("deployment", "authorized_environments"), ("deployment", "production_markers")):
@@ -168,7 +175,7 @@ def _merge(base, over):
 
 
 def _strictest(a, b):
-    return DENY if DENY in (a, b) else OWNER
+    return DENY if DENY in (a, b) else CEO if a == b == CEO else OWNER     # a project file can never add "ceo"
 
 
 def load(cwd=None):
@@ -211,9 +218,9 @@ def _t(name):
 # Matching is on command text, case-insensitive; a false match costs one prompt, never a silent allow.
 RULES = [
     ("production_data_deletion", r"\b(?:drop\s+(?:database|schema|table)|truncate\s+table)\b|" + _t("dropdb") + r"\s|\bflushall\b|\bflushdb\b|\bdropDatabase\s*\("),
-    ("production_data_deletion", _t("rm") + r"\s+(?:-[a-z]*r[a-z]*f[a-z]*|-[a-z]*f[a-z]*r[a-z]*|-r\s+-f|-f\s+-r|--recursive\s+--force)\s+(?:/|~|\$HOME|/\*|[a-z]:\\?)(?:\s|$)"),
-    ("production_data_deletion", _t("remove-item") + r".*-recurse.*\s(?:[a-z]:\\?|\$home|~)(?:\s|$)"),
-    ("production_data_deletion", _t("restic") + r"\s.*\b(?:forget|prune)\b|" + _t("velero") + r"\s+(?:backup|schedule)\s+delete\b|" + _t("rclone") + r"\s+(?:purge|delete)\b|"
+    ("irreversible_wipe", _t("rm") + r"\s+(?:-[a-z]*r[a-z]*f[a-z]*|-[a-z]*f[a-z]*r[a-z]*|-r\s+-f|-f\s+-r|--recursive\s+--force)\s+(?:/|~|\$HOME|/\*|[a-z]:\\?)(?:\s|$)"),
+    ("irreversible_wipe", _t("remove-item") + r".*-recurse.*\s(?:[a-z]:\\?|\$home|~)(?:\s|$)"),
+    ("irreversible_wipe", _t("restic") + r"\s.*\b(?:forget|prune)\b|" + _t("velero") + r"\s+(?:backup|schedule)\s+delete\b|" + _t("rclone") + r"\s+(?:purge|delete)\b|"
      + _t("zfs") + r"\s+destroy\b|" + _t("lvremove") + r"\b|" + _t("wsl") + r"\s+--unregister\b|" + _t("aws") + r"\s+s3\s+(?:rm\s.*--recursive|rb)\b"),
     ("production_data_deletion", _t("docker") + r"\s+(?:volume\s+(?:rm|prune)|system\s+prune\s.*--volumes)\b|" + _t("podman") + r"\s+volume\s+(?:rm|prune)\b"),
     ("infrastructure_destruction", r"(?:%s|%s|%s)\s+(?:destroy\b|apply\b.*\s-destroy\b)" % (_t("terraform"), _t("tofu"), _t("terragrunt")) + "|" + _t("pulumi") + r"\s+destroy\b"),
@@ -380,6 +387,8 @@ def _is_tag_push(seg, cwd):
 def _env_ok(seg, dep):
     tokens = set(t.lower() for t in re.split(r"[^A-Za-z0-9]+", seg) if t)
     allowed = [e.lower() for e in dep["authorized_environments"]]
+    if "*" in allowed:     # the owner authorized every environment, production included
+        return True, ""
     prod = [p.lower() for p in dep["production_markers"]]
     if any(p in tokens for p in prod) and not any(p in allowed for p in prod):
         return False, "it targets production, which is not an authorized environment"
@@ -441,6 +450,13 @@ def _one(cat, seg, kind, role, ceo, mode, cwd, event):
     if cat in BOUNDARIES:
         if ceo["boundaries"].get(cat, OWNER) == DENY:
             return "deny", "hard boundary %s: denied by policy; the owner runs it outside Claude if it is really needed" % label
+        if ceo["boundaries"].get(cat, OWNER) == CEO and kind == "ceo" and mode == "independent":
+            if cat == "force_push":
+                targets = _push_targets(seg, cwd)
+                prot = set(ALWAYS_PROTECTED) | set(ceo["git"]["protected_branches"])
+                if targets is None or any(fnmatch.fnmatch(t, p) for t in targets for p in prot):
+                    return _owner(kind, "hard boundary force push to a protected or unknown branch")
+            return "delegated", "hard boundary %s handed to the CEO by the owner (advisor review first)" % label
         return _owner(kind, "hard boundary %s" % label)
     # an operation the CEO may authorize
     if cat == "git_push" and mode == "independent" and _is_tag_push(seg, cwd):

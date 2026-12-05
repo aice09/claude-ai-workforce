@@ -1,6 +1,7 @@
 """Tests for scripts/workforce.py. Run: python3 -m unittest discover -s tests"""
 import importlib.util, io, json, os, shutil, sys, tempfile, unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("workforce", os.path.join(REPO, "scripts", "workforce.py"))
@@ -53,8 +54,10 @@ class Repository(unittest.TestCase):
     def test_approval_gate(self):
         s = importlib.util.spec_from_file_location("gate", os.path.join(REPO, "hooks", "approval-gate.py"))
         gate = importlib.util.module_from_spec(s); s.loader.exec_module(gate)
+        cfg = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, cfg)     # the owner's real policy must not leak in
+        env = mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": cfg}); env.start(); self.addCleanup(env.stop)
         def d(cmd, mode="", **extra):
-            out = gate.decide(dict(tool_input={"command": cmd}, **extra), mode)
+            out = gate.decide(dict(tool_input={"command": cmd}, cwd=cfg, **extra), mode)
             return out and out["hookSpecificOutput"]["permissionDecision"]
         for cmd in ("git push origin main", "git -C repo push", "git tag v1.0.0", "gh pr merge 3 --squash", "gh release create v1",
                     "cargo publish", "docker push a/b", "helm upgrade x ./c", "kubectl -n a delete pod x", "kubectl rollout restart deploy/x",
